@@ -117,6 +117,18 @@ revisa "servidor iniciado" "Esperando conexión"
 foto 6_esperando
 if responde; then bien "Sunshine responde en el puerto 47989"; else mal "Sunshine no respondió"; fi
 
+# al volver el Wi-Fi, la app debe anunciar otra vez su dirección para que la tablet la encuentre
+anuncios() { adb logcat -d -s SunshineHost | grep -c 'JmDNS service registered' || true; }
+antes="$(anuncios)"
+adb shell svc wifi disable && sleep 12
+adb shell svc wifi enable
+for _ in $(seq 1 15); do
+  if [ "$(anuncios)" -gt "$antes" ]; then break; fi
+  sleep 2
+done
+if [ "$(anuncios)" -gt "$antes" ]; then bien "se anuncia de nuevo al cambiar de red"; else mal "no se anunció de nuevo al cambiar de red"; fi
+if responde; then bien "sigue activo tras cambiar de red"; else mal "dejó de responder tras cambiar de red"; fi
+
 adb shell input keyevent KEYCODE_HOME && sleep 2
 if responde; then bien "sigue activo al cambiar de app"; else mal "dejó de responder al cambiar de app"; fi
 adb shell am start -W -n "$ACT" >/dev/null

@@ -13,6 +13,7 @@ Espejo es una versión modificada de [Mirror](https://github.com/jqssun/android-
 
 **Correcciones**
 - Si otra app ocupa los puertos del servidor, Espejo espera 5 segundos y avisa. La original se queda en "esperando" sin que nadie pueda conectarse (visto en un S10e).
+- Si el celular cambia de red o de banda, o enciende el hotspot mientras transmite, vuelve a anunciar su dirección. La original sigue anunciando la anterior y la tablet no lo encuentra (visto en un S22+).
 
 **Dependencias**
 - JmDNS pasa de 3.6.3 a 3.6.5, la que usa Moonlight.

@@ -8,7 +8,9 @@ import android.os.Build;
 import android.util.Log;
 import io.github.jqssun.displaymirror.Pref;
 import io.github.jqssun.displaymirror.State;
+import java.io.Closeable;
 import java.io.File;
+import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InterfaceAddress;
 import java.net.NetworkInterface;
@@ -16,7 +18,6 @@ import java.net.SocketException;
 import java.net.UnknownHostException;
 import java.util.Enumeration;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import javax.jmdns.JmDNS;
 import javax.jmdns.ServiceInfo;
@@ -24,6 +25,7 @@ import javax.jmdns.ServiceInfo;
 public class SunshineHost {
   private static final String TAG = "SunshineHost";
   private static final long PORTS_TIMEOUT_MS = 5000;
+  private static final long NETWORK_CHECK_MS = 5000;
   private static volatile boolean running;
   // another app holds a port of the server, so nobody could connect
   private static volatile boolean portsBusy;
@@ -53,7 +55,7 @@ public class SunshineHost {
 
     String name = Pref.getSunshineDeviceName();
     SunshineServer.setSunshineName(name);
-    Set<String> ips = getWifiIpAddresses(context);
+    Context appContext = context.getApplicationContext();
     updateHevcMode();
 
     new Thread(
@@ -66,46 +68,58 @@ public class SunshineHost {
                   return;
                 }
                 SunshineServer.setFileStatePath(
-                    context.getFilesDir().getAbsolutePath() + "/sunshine_state.json");
-                writeCertAndKey(context);
-                List<JmDNS> dnsServers = new java.util.ArrayList<>();
-                for (String addr : ips) {
-                  try {
-                    JmDNS jmdns = JmDNS.create(InetAddress.getByName(addr));
-                    dnsServers.add(jmdns);
-                    jmdns.registerService(
-                        ServiceInfo.create("_nvstream._tcp.local.", "Mirror", 47989, "Mirror"));
-                    Log.i(TAG, "JmDNS service registered, IP: " + addr);
-                  } catch (Exception e) {
-                    Log.e(TAG, "Failed to register JmDNS service on IP " + addr, e);
-                  }
-                }
+                    appContext.getFilesDir().getAbsolutePath() + "/sunshine_state.json");
+                writeCertAndKey(appContext);
+                Announcer announcer = new Announcer(SunshineHost::_publish);
                 new Thread(
                         () -> {
                           try {
                             nativeStarted = true;
                             SunshineServer.start();
-                            for (JmDNS server : dnsServers) {
-                              server.close();
-                            }
                           } catch (Throwable e) {
                             Log.e(TAG, "server thread quit", e);
+                          } finally {
+                            announcer.close();
                           }
                         })
                     .start();
-                if (ips.isEmpty()) {
-                  State.log("unable to get WiFi IP address");
-                } else {
-                  State.log("publishing Sunshine service name: " + name);
-                  for (String addr : ips) {
-                    State.log("publishing Sunshine IP: " + addr);
-                  }
-                }
+                State.log("publishing Sunshine service name: " + name);
+                _announce(appContext, announcer);
               } catch (Exception e) {
                 Log.e(TAG, "Failed to initialize network service", e);
               }
             })
         .start();
+  }
+
+  /** follows the network for as long as the process lives, stopping the server ends it */
+  private static void _announce(Context context, Announcer announcer) throws InterruptedException {
+    Set<String> last = null;
+    while (true) {
+      Set<String> ips = getWifiIpAddresses(context);
+      if (!ips.equals(last)) {
+        State.log(
+            ips.isEmpty()
+                ? "unable to get WiFi IP address"
+                : "publishing Sunshine IP: " + String.join(", ", ips));
+        last = ips;
+      }
+      announcer.update(ips);
+      Thread.sleep(NETWORK_CHECK_MS);
+    }
+  }
+
+  private static Closeable _publish(String address) throws IOException {
+    JmDNS jmdns = JmDNS.create(InetAddress.getByName(address));
+    try {
+      jmdns.registerService(
+          ServiceInfo.create("_nvstream._tcp.local.", "Mirror", 47989, "Mirror"));
+    } catch (IOException e) {
+      jmdns.close();
+      throw e;
+    }
+    Log.i(TAG, "JmDNS service registered, IP: " + address);
+    return jmdns;
   }
 
   public static Set<String> getWifiIpAddresses(Context context) {
