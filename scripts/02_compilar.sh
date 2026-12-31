@@ -4,12 +4,13 @@ set -euo pipefail
 
 ayuda() {
   cat <<'EOF'
-Uso: bash scripts/02_compilar.sh [--solo-gradle]
+Uso: bash scripts/02_compilar.sh [--solo-gradle] [--con-release]
 
 Ejecuta build.sh y después ./gradlew assembleDebug.
 Deja en logs/ el registro completo y el SHA-256 del APK.
 
   --solo-gradle  Omite build.sh si app/libs/airplaylib.aar ya existe.
+  --con-release  Compila también la versión final sin firma (ver 08_firmar.sh).
   -h, --help     Muestra esta ayuda.
 
 build.sh borra y vuelve a crear /tmp/airplaylib (así viene en el original).
@@ -17,12 +18,15 @@ EOF
 }
 
 SOLO_GRADLE=0
-case "${1:-}" in
-  "") ;;
-  --solo-gradle) SOLO_GRADLE=1 ;;
-  -h|--help) ayuda; exit 0 ;;
-  *) echo "Opción desconocida: $1" >&2; ayuda >&2; exit 2 ;;
-esac
+CON_RELEASE=0
+for opcion in "$@"; do
+  case "$opcion" in
+    --solo-gradle) SOLO_GRADLE=1 ;;
+    --con-release) CON_RELEASE=1 ;;
+    -h|--help) ayuda; exit 0 ;;
+    *) echo "Opción desconocida: $opcion" >&2; ayuda >&2; exit 2 ;;
+  esac
+done
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 case "$(uname -s)" in
@@ -71,3 +75,11 @@ paso "APK debug" ./gradlew assembleDebug --stacktrace
   echo "SHA-256: $(cut -d' ' -f1 logs/app-debug.apk.sha256)"
   echo "Log:     $LOG"
 } | tee -a "$LOG"
+
+if [ "$CON_RELEASE" -eq 1 ]; then
+  FINAL="app/build/outputs/apk/release/app-release-unsigned.apk"
+  rm -f "$FINAL"
+  paso "APK final sin firma" ./gradlew assembleRelease --stacktrace
+  [ -f "$FINAL" ] || { echo "Gradle terminó, pero no existe $FINAL" >&2; exit 1; }
+  (cd "$(dirname "$FINAL")" && sha256sum "$(basename "$FINAL")") | tee logs/app-release-unsigned.apk.sha256
+fi
