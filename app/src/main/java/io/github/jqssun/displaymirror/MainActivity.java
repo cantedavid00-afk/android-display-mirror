@@ -17,6 +17,9 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -196,6 +199,16 @@ public class MainActivity extends AppCompatActivity {
 
     setContentView(R.layout.activity_main);
     TvFocus.attach(getWindow());
+    // in landscape, keep the content clear of the navigation buttons and the camera
+    ViewCompat.setOnApplyWindowInsetsListener(
+        findViewById(android.R.id.content),
+        (v, insets) -> {
+          Insets sides =
+              insets.getInsets(
+                  WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+          v.setPadding(sides.left, 0, sides.right, 0);
+          return insets.inset(sides.left, 0, sides.right, 0);
+        });
 
     // setup navigation
     NavHostFragment navHostFragment =
