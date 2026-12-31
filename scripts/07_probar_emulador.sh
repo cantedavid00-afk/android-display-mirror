@@ -126,7 +126,8 @@ adb shell input keyevent KEYCODE_WAKEUP && adb shell wm dismiss-keyguard && slee
 adb shell am start -W -n "$ACT" >/dev/null
 sleep 2
 foto 7_tras_bloqueo
-if arbol | grep -q "La captura se detuvo"; then echo "NOTA:  Android cortó la captura al bloquear y la app avisó"; else echo "NOTA:  la captura siguió activa al bloquear"; fi
+if ! hay "Detener"; then mal "el servidor no estaba activo al bloquear"
+elif arbol | grep -q "La captura se detuvo"; then echo "NOTA:  Android cortó la captura al bloquear y la app avisó"; else echo "NOTA:  la captura siguió activa al bloquear"; fi
 
 for n in 1 2 3; do
   tocar "Detener" || true
