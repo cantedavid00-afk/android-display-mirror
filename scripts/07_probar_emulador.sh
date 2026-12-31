@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+# Fase 5: prueba la app en un emulador ya encendido: pantallas, servidor y arranques repetidos.
+set -euo pipefail
+
+ayuda() {
+  cat <<'AYUDA'
+Uso: bash scripts/07_probar_emulador.sh [APK] [CARPETA]
+
+Instala el APK en el emulador, abre la app en español, inicia el servidor,
+comprueba que responda en el puerto 47989 y guarda capturas en CARPETA.
+Solo acepta emuladores: nunca toca un celular real.
+
+  APK         Por defecto, app/build/outputs/apk/debug/app-debug.apk
+  CARPETA     Por defecto, logs/emulador
+  -h, --help  Muestra esta ayuda.
+
+No mide latencia ni prueba Moonlight: eso se hace con los equipos reales.
+AYUDA
+}
+
+case "${1:-}" in -h|--help) ayuda; exit 0 ;; -*) echo "Opción desconocida: $1" >&2; ayuda >&2; exit 2 ;; esac
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+APK="${1:-app/build/outputs/apk/debug/app-debug.apk}"
+DIR="${2:-logs/emulador}"
+APP=io.github.cantedavid00afk.espejo
+ACT="$APP/io.github.jqssun.displaymirror.MainActivity"
+[ -f "$APK" ] || { echo "No existe $APK" >&2; exit 1; }
+adb shell getprop ro.kernel.qemu ro.boot.qemu >/dev/null 2>&1 || { echo "No hay ningún equipo conectado" >&2; exit 1; }
+[ "$(adb shell getprop ro.boot.qemu | tr -d '\r')" = 1 ] || { echo "Esto no es un emulador: me detengo." >&2; exit 1; }
+mkdir -p "$DIR"
+
+fallas=0
+bien() { echo "PASA:  $1"; }
+mal() { echo "FALLA: $1"; fallas=$((fallas + 1)); }
+foto() { adb exec-out screencap -p > "$DIR/$1.png"; }
+arbol() { adb shell uiautomator dump /sdcard/v.xml >/dev/null 2>&1 || true; adb exec-out cat /sdcard/v.xml 2>/dev/null || true; }
+hay() { # espera hasta 25 s a que aparezca un texto
+  local i
+  for i in $(seq 1 12); do
+    if arbol | grep -qF -- "$1"; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
+tocar() { # toca el centro del primer elemento con ese texto, descripción o id
+  local xy
+  xy="$(arbol | python3 -c '
+import re, sys
+import xml.etree.ElementTree as ET
+q, x = sys.argv[1].lower(), sys.stdin.read()
+x = x[x.find("<?xml"):x.rfind(">") + 1]
+for n in ET.fromstring(x.encode()).iter("node"):
+    if q in (n.get("text", "").lower(), n.get("content-desc", "").lower(), n.get("resource-id", "").split("/")[-1].lower()):
+        a, b, c, d = map(int, re.findall(r"\d+", n.get("bounds")))
+        print((a + c) // 2, (b + d) // 2)
+        break
+' "$1")"
+  [ -n "$xy" ] || { echo "       no encontré «$1»"; return 1; }
+  # shellcheck disable=SC2086
+  adb shell input tap $xy
+}
+revisa() { if hay "$2"; then bien "$1"; else mal "$1 (falta «$2»)"; foto "falla_$fallas"; fi; }
+
+echo "Android $(adb shell getprop ro.build.version.release | tr -d '\r')"
+adb uninstall "$APP" >/dev/null 2>&1 || true
+adb install -g "$APK" >/dev/null && bien "instalación limpia"
+adb install -r -g "$APK" >/dev/null && bien "actualización sobre la misma versión"
+adb logcat -c
+adb shell am start -W -n "$ACT" >/dev/null
+
+revisa "pantalla principal en español" "Toca Iniciar para empezar a transmitir"
+revisa "perfil Juegos al abrir por primera vez" "Preferir la menor latencia posible"
+foto 1_inicio
+tocar "Películas" && revisa "perfil Películas" "acerca la imagen para quitar los bordes negros"
+tocar "Ahorro" && revisa "perfil Ahorro" "Bitrate: 5 Mbps"
+tocar "Avanzado" && revisa "pantalla Avanzado" "Solo duplicar"
+foto 2_avanzado
+tocar "mirror_only_checkbox" && sleep 1
+tocar "Inicio" && revisa "cambio a mano deja el perfil personalizado" "Personalizado"
+tocar "Juegos" && revisa "volver a un perfil" "Preferir la menor latencia posible"
+tocar "Avanzado" && sleep 2
+if arbol | grep -oE '<node[^>]*mirror_only_checkbox[^>]*' | grep -q 'checked="true"'; then
+  bien "el perfil actualiza el interruptor de Avanzado"
+else
+  mal "el perfil no actualizó el interruptor de Avanzado"
+fi
+tocar "Registro" && sleep 1 && foto 3_registro
+tocar "Inicio" && sleep 1
+
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 1
+revisa "girar la pantalla" "Dirección IP"
+foto 4_horizontal
+adb shell settings put system user_rotation 0
+sleep 2
+
+conceder() { # acepta el permiso de captura, que cambia según la versión de Android
+  local t
+  for t in button1 "Start now" "Iniciar ahora" "Share screen" "Compartir pantalla"; do
+    if tocar "$t" >/dev/null; then return 0; fi
+  done
+  return 1
+}
+responde() {
+  local i
+  for i in $(seq 1 10); do
+    if curl -s -m 3 http://127.0.0.1:47989/serverinfo > "$DIR/serverinfo.xml" && grep -q '<hostname>' "$DIR/serverinfo.xml"; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
+adb forward tcp:47989 tcp:47989 >/dev/null
+tocar "Iniciar" && sleep 3
+foto 5_permiso
+conceder || echo "       no encontré el botón del permiso de captura"
+revisa "servidor iniciado" "Esperando conexión"
+foto 6_esperando
+if responde; then bien "Sunshine responde en el puerto 47989"; else mal "Sunshine no respondió"; fi
+
+adb shell input keyevent KEYCODE_HOME && sleep 2
+if responde; then bien "sigue activo al cambiar de app"; else mal "dejó de responder al cambiar de app"; fi
+adb shell am start -W -n "$ACT" >/dev/null
+
+adb shell input keyevent KEYCODE_SLEEP && sleep 3
+adb shell input keyevent KEYCODE_WAKEUP && adb shell wm dismiss-keyguard && sleep 2
+adb shell am start -W -n "$ACT" >/dev/null
+sleep 2
+foto 7_tras_bloqueo
+if arbol | grep -q "La captura se detuvo"; then echo "NOTA:  Android cortó la captura al bloquear y la app avisó"; else echo "NOTA:  la captura siguió activa al bloquear"; fi
+
+for n in 1 2 3; do
+  tocar "Detener" || true
+  revisa "detener ($n)" "Toca Iniciar para empezar a transmitir"
+  tocar "Iniciar" && sleep 3
+  conceder || true
+  revisa "volver a iniciar ($n)" "Esperando conexión"
+  echo "       memoria: $(adb shell dumpsys meminfo "$APP" | awk '/TOTAL PSS:/ {print $3; exit} /^ *TOTAL +[0-9]/ {print $2; exit}') KB"
+done
+tocar "Detener" || true
+
+adb logcat -d > "$DIR/logcat.txt"
+if grep -A3 'FATAL EXCEPTION' "$DIR/logcat.txt" | grep -q "$APP"; then
+  mal "la app se cerró por un error"
+  grep -A12 'FATAL EXCEPTION' "$DIR/logcat.txt" | head -40
+else
+  bien "sin cierres inesperados"
+fi
+echo "Fallas: $fallas. Capturas en $DIR"
+[ "$fallas" -eq 0 ]
