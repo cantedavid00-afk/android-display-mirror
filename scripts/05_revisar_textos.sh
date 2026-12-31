@@ -53,7 +53,7 @@ def leer(ruta):
         else:  # plurals o string-array
             textos[nombre] = "\n".join("".join(i.itertext()) for i in nodo)
         if nodo.tag == "string" and "\n" in textos[nombre].strip():
-            errores.append(f"{ruta}: salto de línea real en {nombre}: Android lo ignora, usa \\\\n")
+            errores.append(f"{ruta}: salto de línea real en {nombre}: Android lo ignora, usa \\n")
         if nodo.get("translatable") == "false":
             fijos.add(nombre)
     return textos, fijos
