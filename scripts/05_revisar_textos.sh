@@ -85,6 +85,8 @@ fijo_java = re.compile(r'(?:makeText|setTitle|setMessage|setHint|setText|setCont
 for ruta in sorted(JAVA.rglob("*.java")):
     codigo = ruta.read_text(encoding="utf-8")
     for m in fijo_java.finditer(codigo):
+        if not re.search("[A-Za-z]", re.sub(r"\\.", "", m.group(1))):
+            continue  # solo escapes (salto de línea)
         errores.append(f"{ruta}:{codigo.count(chr(10), 0, m.start()) + 1}: texto fijo: {m.group(1)!r}")
 
 for e in errores:
