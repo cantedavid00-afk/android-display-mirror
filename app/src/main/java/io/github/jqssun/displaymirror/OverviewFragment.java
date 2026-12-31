@@ -78,6 +78,9 @@ public class OverviewFragment extends Fragment {
           Profile profile = _profileFor(checkedId);
           if (isChecked && profile != Pref.getProfile()) {
             Pref.applyProfile(profile);
+            if (SunshineHost.isRunning()) {
+              SunshineHost.updateHevcMode();
+            }
             _updateProfileText(view, profile);
           }
         });
