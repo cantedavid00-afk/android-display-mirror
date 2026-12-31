@@ -18,6 +18,7 @@ import android.util.Log;
 import android.view.Display;
 import androidx.annotation.Keep;
 import androidx.annotation.Nullable;
+import io.github.jqssun.displaymirror.BuildConfig;
 import io.github.jqssun.displaymirror.job.AndroidVersions;
 import rikka.shizuku.SystemServiceHelper;
 
@@ -221,7 +222,7 @@ public class UserService extends IUserService.Stub {
                       if (context != null) {
                         Intent intent =
                             new Intent("io.github.jqssun.displaymirror.EXIT_PURE_BLACK");
-                        intent.setPackage("io.github.jqssun.displaymirror");
+                        intent.setPackage(BuildConfig.APPLICATION_ID);
                         context.sendBroadcast(intent);
                       } else {
                         Ln.i("context is null, can not send EXIT_PURE_BLACK");

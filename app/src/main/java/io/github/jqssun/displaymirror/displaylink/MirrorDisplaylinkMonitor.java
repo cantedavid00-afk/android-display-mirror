@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
+import io.github.jqssun.displaymirror.BuildConfig;
 import io.github.jqssun.displaymirror.MainActivity;
 import io.github.jqssun.displaymirror.Pref;
 import io.github.jqssun.displaymirror.State;
@@ -15,7 +16,7 @@ import io.github.jqssun.displaymirror.job.VirtualDisplayArgs;
 public class MirrorDisplaylinkMonitor {
 
   public static final String ACTION_USB_PERMISSION =
-      "io.github.jqssun.displaymirror.USB_PERMISSION";
+      BuildConfig.APPLICATION_ID + ".USB_PERMISSION";
 
   private static boolean registered = false;
   // tracked DisplayLink usb device, null while none attached

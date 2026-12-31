@@ -90,9 +90,9 @@ public class State {
             State.log("granted media projection and overlay permissions");
             try {
               State.userService.executeCommand(
-                  "appops set io.github.jqssun.displaymirror PROJECT_MEDIA allow");
+                  "appops set " + BuildConfig.APPLICATION_ID + " PROJECT_MEDIA allow");
               State.userService.executeCommand(
-                  "appops set io.github.jqssun.displaymirror SYSTEM_ALERT_WINDOW allow");
+                  "appops set " + BuildConfig.APPLICATION_ID + " SYSTEM_ALERT_WINDOW allow");
             } catch (Throwable e) {
               // ignore
             }
