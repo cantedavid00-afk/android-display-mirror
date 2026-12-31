@@ -228,4 +228,5 @@
     <string name="reset_settings_message">The Games profile will be used and your changes in Advanced will be lost. Paired devices are kept.</string>
     <string name="reset_settings_done">Settings were reset</string>
     <string name="fork_label">This version: github.com/cantedavid00-afk/android-display-mirror</string>
+    <string name="moonlight_label">Client: github.com/moonlight-stream/moonlight-android</string>
 </resources>

@@ -215,4 +215,5 @@
     <string name="reset_settings_message">Se usará el perfil Juegos y se perderán tus cambios en Avanzado. Los dispositivos emparejados se conservan.</string>
     <string name="reset_settings_done">Se restablecieron los ajustes</string>
     <string name="fork_label">Esta versión: github.com/cantedavid00-afk/android-display-mirror</string>
+    <string name="moonlight_label">Cliente: github.com/moonlight-stream/moonlight-android</string>
 </resources>

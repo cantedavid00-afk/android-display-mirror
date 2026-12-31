@@ -209,6 +209,8 @@ public class SettingsFragment extends Fragment {
             R.string.version_format, BuildConfig.VERSION_NAME, android.os.Build.VERSION.RELEASE));
     _openOnClick(view, R.id.website_link, "https://github.com/jqssun/android-display-mirror");
     _openOnClick(view, R.id.fork_link, "https://github.com/cantedavid00-afk/android-display-mirror");
+    _openOnClick(
+        view, R.id.moonlight_link, "https://github.com/moonlight-stream/moonlight-android");
     _openOnClick(view, R.id.shizuku_btn, "https://github.com/rikkaapps/shizuku");
   }
 

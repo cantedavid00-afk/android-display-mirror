@@ -386,6 +386,15 @@
                     android:text="@string/fork_label"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="?colorPrimary" />
+
+                <TextView
+                    android:id="@+id/moonlight_link"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/moonlight_label"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?colorPrimary" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
