@@ -4,13 +4,13 @@ set -euo pipefail
 
 ayuda() {
   cat <<'EOF'
-Uso: bash scripts/02_compilar.sh [--solo-gradle] [--con-release]
+Uso: bash scripts/02_compilar.sh [--solo-gradle] [--final]
 
-Ejecuta build.sh y después ./gradlew assembleDebug.
+Ejecuta build.sh y después Gradle (assembleDebug, o assembleRelease con --final).
 Deja en logs/ el registro completo y el SHA-256 del APK.
 
   --solo-gradle  Omite build.sh si app/libs/airplaylib.aar ya existe.
-  --con-release  Compila también la versión final sin firma (ver 08_firmar.sh).
+  --final        Compila la versión final sin firma (ver 08_firmar.sh), no la debug.
   -h, --help     Muestra esta ayuda.
 
 build.sh borra y vuelve a crear /tmp/airplaylib (así viene en el original).
@@ -18,11 +18,13 @@ EOF
 }
 
 SOLO_GRADLE=0
-CON_RELEASE=0
+VARIANTE=debug
+TAREA=assembleDebug
+ARCHIVO=app-debug.apk
 for opcion in "$@"; do
   case "$opcion" in
     --solo-gradle) SOLO_GRADLE=1 ;;
-    --con-release) CON_RELEASE=1 ;;
+    --final) VARIANTE=release; TAREA=assembleRelease; ARCHIVO=app-release-unsigned.apk ;;
     -h|--help) ayuda; exit 0 ;;
     *) echo "Opción desconocida: $opcion" >&2; ayuda >&2; exit 2 ;;
   esac
@@ -36,7 +38,7 @@ esac
 : "${ANDROID_HOME:?Falta ANDROID_HOME. Ejecuta antes scripts/00_verificar_entorno.sh}"
 
 AAR="app/libs/airplaylib.aar"
-APK="app/build/outputs/apk/debug/app-debug.apk"
+APK="app/build/outputs/apk/$VARIANTE/$ARCHIVO"
 mkdir -p logs
 LOG="logs/compilar_$(date +%Y%m%d_%H%M%S).log"
 
@@ -65,21 +67,13 @@ else
 fi
 
 rm -f "$APK"  # evita confundir un APK viejo con el nuevo
-paso "APK debug" ./gradlew assembleDebug --stacktrace
+paso "APK $VARIANTE" ./gradlew "$TAREA" --stacktrace
 
 [ -f "$APK" ] || { echo "Gradle terminó, pero no existe $APK" >&2; exit 1; }
-(cd "$(dirname "$APK")" && sha256sum "$(basename "$APK")") > logs/app-debug.apk.sha256
+(cd "$(dirname "$APK")" && sha256sum "$(basename "$APK")") > "logs/$ARCHIVO.sha256"
 {
   echo
   echo "APK:     $APK ($(du -h "$APK" | cut -f1))"
-  echo "SHA-256: $(cut -d' ' -f1 logs/app-debug.apk.sha256)"
+  echo "SHA-256: $(cut -d' ' -f1 "logs/$ARCHIVO.sha256")"
   echo "Log:     $LOG"
 } | tee -a "$LOG"
-
-if [ "$CON_RELEASE" -eq 1 ]; then
-  FINAL="app/build/outputs/apk/release/app-release-unsigned.apk"
-  rm -f "$FINAL"
-  paso "APK final sin firma" ./gradlew assembleRelease --stacktrace
-  [ -f "$FINAL" ] || { echo "Gradle terminó, pero no existe $FINAL" >&2; exit 1; }
-  (cd "$(dirname "$FINAL")" && sha256sum "$(basename "$FINAL")") | tee logs/app-release-unsigned.apk.sha256
-fi
