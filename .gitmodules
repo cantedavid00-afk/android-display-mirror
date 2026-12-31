@@ -19,3 +19,6 @@
 [submodule "doubletake/doubletake"]
 	path = doubletake/doubletake
 	url = https://github.com/omarroth/doubletake.git
+[submodule "cliente/moonlight"]
+	path = cliente/moonlight
+	url = https://github.com/moonlight-stream/moonlight-android.git

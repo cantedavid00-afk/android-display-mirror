@@ -3,3 +3,8 @@ plugins {
     alias(libs.plugins.android.library) apply false
     id 'dev.rikka.tools.refine' version '4.1.0' apply false
 }
+
+ext {
+    // also used by :cliente
+    espejoId = 'io.github.cantedavid00afk.espejo'
+}

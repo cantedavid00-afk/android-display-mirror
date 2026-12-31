@@ -15,11 +15,11 @@ android {
     ndkVersion = "27.0.12077973"
 
     defaultConfig {
-        applicationId = "io.github.cantedavid00afk.espejo"
+        applicationId = rootProject.ext.espejoId
         minSdk = 26
         targetSdk = 37
-        versionCode = 3601
-        versionName = "0.0.36-es1"
+        versionCode = 3602
+        versionName = "0.0.36-es2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -86,6 +86,7 @@ tasks.withType(Zip).configureEach {
 
 dependencies {
     compileOnly project(':hidden-api-stub')
+    implementation project(':cliente')
 
     implementation "com.github.topjohnwu.libsu:core:6.0.0"
     implementation 'com.google.android.material:material:1.12.0'
