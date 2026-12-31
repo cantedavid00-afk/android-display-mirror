@@ -43,13 +43,13 @@ if [ ! -f app/libs/airplaylib.aar ]; then
 fi
 
 echo "== 3. Pruebas unitarias"
-./gradlew testDebugUnitTest
+./gradlew :app:testDebugUnitTest
 
 echo "== 4. Lint"
-# lintDebug falla también en el proyecto original; aquí solo cuentan los errores nuevos
+# lintDebug falla también en el proyecto original; aquí solo cuentan los errores nuevos de :app
 INFORME=app/build/reports/lint-results-debug.xml
 rm -f "$INFORME"
-./gradlew lintDebug || true
+./gradlew :app:lintDebug || true
 [ -f "$INFORME" ] || { echo "Lint no generó su informe" >&2; exit 1; }
 python3 - "$INFORME" scripts/lint_original.txt <<'EOF'
 import collections

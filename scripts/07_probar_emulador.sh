@@ -68,7 +68,7 @@ adb install -r -g "$APK" >/dev/null && bien "actualización sobre la misma versi
 adb logcat -c
 adb shell am start -W -n "$ACT" >/dev/null
 
-revisa "pantalla principal en español" "Toca Iniciar para empezar a transmitir"
+revisa "pantalla principal en español" "¿Qué quieres hacer?"
 revisa "perfil Juegos al abrir por primera vez" "Preferir la menor latencia posible"
 foto 1_inicio
 tocar "Películas" && revisa "perfil Películas" "acerca la imagen para quitar los bordes negros"
@@ -110,7 +110,7 @@ responde() {
   return 1
 }
 adb forward tcp:47989 tcp:47989 >/dev/null
-tocar "Iniciar" && sleep 3
+tocar "Transmitir este celular" && sleep 3
 foto 5_permiso
 conceder || echo "       no encontré el botón del permiso de captura"
 revisa "servidor iniciado" "Esperando conexión"
@@ -131,27 +131,45 @@ elif arbol | grep -q "La captura se detuvo"; then echo "NOTA:  Android cortó la
 
 for n in 1 2 3; do
   tocar "Detener" || true
-  revisa "detener ($n)" "Toca Iniciar para empezar a transmitir"
-  tocar "Iniciar" && sleep 3
+  revisa "detener ($n)" "¿Qué quieres hacer?"
+  tocar "Transmitir este celular" && sleep 3
   conceder || true
   revisa "volver a iniciar ($n)" "Esperando conexión"
   echo "       memoria: $(adb shell dumpsys meminfo "$APP" | awk '/TOTAL PSS:/ {print $3; exit} /^ *TOTAL +[0-9]/ {print $2; exit}') KB"
 done
 tocar "Detener" || true
-revisa "detener (final)" "Toca Iniciar para empezar a transmitir"
+revisa "detener (final)" "¿Qué quieres hacer?"
+
+# el mismo APK como cliente, en su propio proceso
+tocar "Películas" && sleep 1
+tocar "Ver otro celular" && sleep 4
+revisa "ver otro celular" "Buscando equipos en tu red"
+foto 9_ver_otro_celular
+if [ -n "$(adb shell pidof "$APP:cliente" | tr -d '\r')" ]; then bien "el cliente usa su propio proceso"; else mal "el cliente no usa su propio proceso"; fi
+if tocar "settingsButton"; then
+  revisa "ajustes del cliente en español" "Tasa de cuadros"
+  foto 10_ajustes_cliente
+  tocar "Resolución" && sleep 2
+  if arbol | grep -oE '<node[^>]*text="1080p"[^>]*' | grep -q 'checked="true"'; then bien "el perfil Películas pide 1080p"; else mal "el perfil Películas no pidió 1080p"; foto "falla_$fallas"; fi
+  adb shell input keyevent KEYCODE_BACK && sleep 1
+  adb shell input keyevent KEYCODE_BACK && sleep 1
+fi
+adb shell input keyevent KEYCODE_BACK && sleep 2
+revisa "volver del cliente a Inicio" "¿Qué quieres hacer?"
+tocar "Juegos" || true
 
 # otra app ocupa el puerto 47989 (BB75 en hexadecimal)
 adb shell "nc -l -p 47989" < /dev/null > /dev/null 2>&1 &
 sleep 2
 if adb shell cat /proc/net/tcp /proc/net/tcp6 | grep -q ':BB75 [0:]* 0A'; then
-  tocar "Iniciar" && sleep 3
+  tocar "Transmitir este celular" && sleep 3
   conceder || true
   revisa "avisa si el puerto está ocupado" "No se pudo iniciar"
   foto 8_puerto_ocupado
   adb shell pkill -f "'nc -l -p 47989'" || true
   tocar "Detener" || true
-  revisa "detener tras el puerto ocupado" "Toca Iniciar para empezar a transmitir"
-  tocar "Iniciar" && sleep 3
+  revisa "detener tras el puerto ocupado" "¿Qué quieres hacer?"
+  tocar "Transmitir este celular" && sleep 3
   conceder || true
   if hay "Esperando conexión" && responde; then bien "inicia al liberarse el puerto"; else mal "no inició al liberarse el puerto"; fi
   tocar "Detener" || true
