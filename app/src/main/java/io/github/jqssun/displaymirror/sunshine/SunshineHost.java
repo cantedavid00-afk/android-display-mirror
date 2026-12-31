@@ -113,9 +113,8 @@ public class SunshineHost {
         if (!ni.isUp() || ni.isLoopback()) continue;
         for (InterfaceAddress ia : ni.getInterfaceAddresses()) {
           if (ia.getAddress() == null) continue;
-          String ip = ia.getAddress().getHostAddress();
-          if (ip != null && ip.startsWith("192.168")) {
-            ips.add(ip);
+          if (LocalAddress.isReachable(ni.getName(), ia.getAddress())) {
+            ips.add(ia.getAddress().getHostAddress());
           }
         }
       }
