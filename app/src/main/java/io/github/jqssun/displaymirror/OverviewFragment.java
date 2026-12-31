@@ -107,16 +107,19 @@ public class OverviewFragment extends Fragment {
     String error = state == null ? null : state.errorStatusText;
     boolean running = SunshineHost.isRunning();
 
-    int icon = R.drawable.ic_error;
+    int icon = R.drawable.ic_sunshine;
     String title = getString(R.string.sunshine_status_idle);
     String detail = getString(R.string.sunshine_status_idle_detail);
     if (error != null) {
+      icon = R.drawable.ic_error;
       title = error;
       detail = "";
     } else if (running && SunshineHost.arePortsBusy()) {
+      icon = R.drawable.ic_error;
       title = getString(R.string.status_ports_busy);
       detail = getString(R.string.status_ports_busy_detail);
     } else if (running && State.captureStopped) {
+      icon = R.drawable.ic_error;
       title = getString(R.string.status_capture_stopped);
       detail = getString(R.string.status_capture_stopped_detail);
     } else if (running && SunshineState.virtualDisplay != null) {

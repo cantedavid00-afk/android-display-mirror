@@ -101,4 +101,6 @@
     <string name="summary_checkbox_gamepad_motion_fallback">Utiliza los sensores de movimiento integrados de tu dispositivo si el control conectado o tu versión de Android no admiten los sensores del control. \nNota: Activar esta opción puede hacer que tu control aparezca como un control de PlayStation en el host.</string>
     <string name="title_checkbox_gamepad_motion_fallback">Emular el sensor de movimiento del control</string>
     <string name="title_seekbar_vibrate_fallback_strength">Ajustar la intensidad de la vibración emulada</string>
+    <string name="title_checkbox_enable_audiofx">Permitir el ecualizador del sistema</string>
+    <string name="summary_checkbox_enable_audiofx">Permite efectos de sonido durante la transmisión. Puede retrasar el audio.</string>
 </resources>
