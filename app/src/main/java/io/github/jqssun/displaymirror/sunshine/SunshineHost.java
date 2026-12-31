@@ -23,10 +23,25 @@ import javax.jmdns.ServiceInfo;
 
 public class SunshineHost {
   private static final String TAG = "SunshineHost";
+  private static final long PORTS_TIMEOUT_MS = 5000;
   private static volatile boolean running;
+  // another app holds a port of the server, so nobody could connect
+  private static volatile boolean portsBusy;
+  private static volatile boolean nativeStarted;
 
   public static boolean isRunning() {
     return running;
+  }
+
+  public static boolean arePortsBusy() {
+    return portsBusy;
+  }
+
+  /** the native call crashes when the server never started */
+  public static void stopServer() {
+    if (nativeStarted) {
+      SunshineServer.exitServer();
+    }
   }
 
   public static void start(Context context) {
@@ -44,6 +59,12 @@ public class SunshineHost {
     new Thread(
             () -> {
               try {
+                if (!ServerPorts.awaitFree(ServerPorts.ALL, PORTS_TIMEOUT_MS)) {
+                  State.log("Sunshine server not started, another app is using its ports");
+                  portsBusy = true;
+                  State.refreshMainActivity();
+                  return;
+                }
                 SunshineServer.setFileStatePath(
                     context.getFilesDir().getAbsolutePath() + "/sunshine_state.json");
                 writeCertAndKey(context);
@@ -62,6 +83,7 @@ public class SunshineHost {
                 new Thread(
                         () -> {
                           try {
+                            nativeStarted = true;
                             SunshineServer.start();
                             for (JmDNS server : dnsServers) {
                               server.close();

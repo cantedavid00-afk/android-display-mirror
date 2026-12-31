@@ -12,7 +12,7 @@ import io.github.jqssun.displaymirror.airplay.AirPlayService;
 import io.github.jqssun.displaymirror.airplay.AirPlayState;
 import io.github.jqssun.displaymirror.displaylink.DisplaylinkState;
 import io.github.jqssun.displaymirror.sunshine.SunshineAudio;
-import io.github.jqssun.displaymirror.sunshine.SunshineServer;
+import io.github.jqssun.displaymirror.sunshine.SunshineHost;
 import io.github.jqssun.displaymirror.sunshine.SunshineState;
 
 public class ExitAll {
@@ -21,7 +21,7 @@ public class ExitAll {
     if (ProjectionService.instance != null) {
       ProjectionService.instance.releaseWakeLock();
     }
-    boolean wasSunshineStarted = SunshineServer.exitServer();
+    SunshineHost.stopServer();
     AirPlayService.getInstance().disconnect();
     CreateVirtualDisplay.restoreAspectRatio();
     SunshineAudio.restoreVolume(context);

@@ -198,6 +198,8 @@
     <string name="status_waiting_detail">En la tablet, abre Moonlight y elige «%s». Si no aparece, agrega la dirección IP.</string>
     <string name="status_ip">Dirección IP: %s</string>
     <string name="status_no_network">Sin red: activa el hotspot o conéctate a una red Wi-Fi</string>
+    <string name="status_ports_busy">No se pudo iniciar</string>
+    <string name="status_ports_busy_detail">Otra app está usando una conexión que Sunshine necesita. Toca Detener y luego Iniciar. Si se repite, reinicia el celular.</string>
     <string name="status_capture_stopped">La captura se detuvo</string>
     <string name="status_capture_stopped_detail">Android puede cortarla al bloquear la pantalla. Toca Detener y luego Iniciar.</string>
     <string name="microphone_missing">Falta el permiso de micrófono. Sin él, la tablet puede quedarse sin video ni audio.</string>

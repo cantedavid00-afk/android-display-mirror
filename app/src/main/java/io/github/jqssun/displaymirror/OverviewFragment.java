@@ -111,6 +111,9 @@ public class OverviewFragment extends Fragment {
     if (error != null) {
       title = error;
       detail = "";
+    } else if (running && SunshineHost.arePortsBusy()) {
+      title = getString(R.string.status_ports_busy);
+      detail = getString(R.string.status_ports_busy_detail);
     } else if (running && State.captureStopped) {
       title = getString(R.string.status_capture_stopped);
       detail = getString(R.string.status_capture_stopped_detail);
