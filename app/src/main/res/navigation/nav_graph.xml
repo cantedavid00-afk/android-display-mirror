@@ -7,17 +7,14 @@
     <fragment
         android:id="@+id/overview_fragment"
         android:name="io.github.jqssun.displaymirror.OverviewFragment"
-        android:label="@string/overview">
-        <action android:id="@+id/action_overview_to_sunshine" app:destination="@id/sunshine_fragment" />
-        <action android:id="@+id/action_overview_to_airplay" app:destination="@id/airplay_fragment" />
-        <action android:id="@+id/action_overview_to_displaylink" app:destination="@id/displaylink_fragment" />
-    </fragment>
+        android:label="@string/overview" />
 
     <fragment
         android:id="@+id/sunshine_fragment"
         android:name="io.github.jqssun.displaymirror.sunshine.SunshineFragment"
-        android:label="@string/tab_sunshine" />
+        android:label="@string/section_sunshine" />
 
+    <!-- DisplayLink and AirPlay have no button in this version -->
     <fragment
         android:id="@+id/displaylink_fragment"
         android:name="io.github.jqssun.displaymirror.displaylink.DisplaylinkFragment"
@@ -36,6 +33,8 @@
     <fragment
         android:id="@+id/settings_fragment"
         android:name="io.github.jqssun.displaymirror.SettingsFragment"
-        android:label="@string/tab_settings" />
+        android:label="@string/tab_settings">
+        <action android:id="@+id/action_settings_to_sunshine" app:destination="@id/sunshine_fragment" />
+    </fragment>
 
 </navigation>

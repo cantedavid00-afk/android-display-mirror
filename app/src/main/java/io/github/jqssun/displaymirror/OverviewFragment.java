@@ -1,31 +1,36 @@
 package io.github.jqssun.displaymirror;
 
+import android.Manifest;
 import android.content.Intent;
-import android.content.res.ColorStateList;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.navigation.Navigation;
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.color.MaterialColors;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.transition.MaterialSharedAxis;
-import io.github.jqssun.displaymirror.airplay.AirPlayService;
-import io.github.jqssun.displaymirror.displaylink.ApkImporter;
-import io.github.jqssun.displaymirror.displaylink.DisplaylinkState;
-import io.github.jqssun.displaymirror.job.AcquireShizuku;
-import io.github.jqssun.displaymirror.shizuku.ShizukuUtils;
+import io.github.jqssun.displaymirror.job.ExitAll;
 import io.github.jqssun.displaymirror.sunshine.SunshineHost;
 import io.github.jqssun.displaymirror.sunshine.SunshineState;
+import java.util.Set;
 
+/** Main screen: status, address, start/stop and profiles. */
 public class OverviewFragment extends Fragment {
+  // the quick settings panel can turn the hotspot on without pausing the activity
+  private final ViewTreeObserver.OnWindowFocusChangeListener focusListener =
+      hasFocus -> {
+        if (hasFocus && getView() != null) {
+          _updateStatus(getView());
+        }
+      };
 
   @Override
   public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -45,158 +50,148 @@ public class OverviewFragment extends Fragment {
 
   @Override
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-    _initShizuku(view);
-    _initOverlay(view);
-
-    view.findViewById(R.id.sunshine_card)
+    view.findViewById(R.id.start_btn)
+        .setOnClickListener(v -> ((MainActivity) requireActivity()).startSunshine());
+    view.findViewById(R.id.stop_btn)
+        .setOnClickListener(v -> ExitAll.execute(requireActivity(), true));
+    view.findViewById(R.id.microphone_btn)
         .setOnClickListener(
-            v -> Navigation.findNavController(v).navigate(R.id.action_overview_to_sunshine));
-    view.findViewById(R.id.airplay_card)
-        .setOnClickListener(
-            v -> Navigation.findNavController(v).navigate(R.id.action_overview_to_airplay));
-    view.findViewById(R.id.displaylink_card)
-        .setOnClickListener(
-            v -> Navigation.findNavController(v).navigate(R.id.action_overview_to_displaylink));
-
-    view.findViewById(R.id.touchscreen_row)
-        .setOnClickListener(
-            v -> {
-              MirrorTouchscreenBridge.TargetInfo target =
-                  MirrorTouchscreenBridge.getDefaultTarget();
-              startActivity(MirrorTouchscreenBridge.createInternalIntent(requireContext(), target));
-            });
+            v ->
+                startActivity(
+                    new Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + requireContext().getPackageName()))));
 
     State.uiState.observe(getViewLifecycleOwner(), state -> _updateStatus(view));
   }
 
   @Override
+  public void onViewStateRestored(@Nullable Bundle savedInstanceState) {
+    super.onViewStateRestored(savedInstanceState);
+    // after the toggle group restores its own state, so it can't re-apply an old profile
+    View view = requireView();
+    MaterialButtonToggleGroup group = view.findViewById(R.id.profile_group);
+    group.clearOnButtonCheckedListeners();
+    _updateProfile(view);
+    group.addOnButtonCheckedListener(
+        (g, checkedId, isChecked) -> {
+          Profile profile = _profileFor(checkedId);
+          if (isChecked && profile != Pref.getProfile()) {
+            Pref.applyProfile(profile);
+            _updateProfileText(view, profile);
+          }
+        });
+  }
+
+  @Override
   public void onResume() {
     super.onResume();
-    if (getView() != null) {
-      _updateShizuku(getView());
-      _updateOverlay(getView());
-      _updateStatus(getView());
-    }
+    requireView().getViewTreeObserver().addOnWindowFocusChangeListener(focusListener);
+    ((MainActivity) requireActivity()).refresh();
+    _updateStatus(requireView());
   }
 
-  private void _initShizuku(View view) {
-    MaterialButton btn = view.findViewById(R.id.shizuku_permission_btn);
-    btn.setOnClickListener(v -> State.startNewJob(State.MODE_UTILITY, new AcquireShizuku()));
-    _updateShizuku(view);
-  }
-
-  private void _updateShizuku(View view) {
-    TextView status = view.findViewById(R.id.shizuku_status);
-    MaterialButton btn = view.findViewById(R.id.shizuku_permission_btn);
-    boolean started = ShizukuUtils.hasShizukuStarted();
-    boolean hasPermission = ShizukuUtils.hasPermission();
-    if (!started) {
-      status.setText(R.string.status_not_started);
-      btn.setVisibility(View.GONE);
-    } else if (!hasPermission) {
-      status.setText(
-          getString(R.string.status_started_not_authorized_server, ShizukuUtils.getServerUid()));
-      btn.setVisibility(View.VISIBLE);
-    } else {
-      status.setText(getString(R.string.status_authorized_server, ShizukuUtils.getServerUid()));
-      btn.setVisibility(View.GONE);
-    }
-  }
-
-  private void _initOverlay(View view) {
-    MaterialButton btn = view.findViewById(R.id.overlay_permission_btn);
-    btn.setOnClickListener(
-        v ->
-            startActivity(
-                new Intent(
-                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    Uri.parse("package:" + requireContext().getPackageName()))));
-    _updateOverlay(view);
-  }
-
-  private void _updateOverlay(View view) {
-    TextView status = view.findViewById(R.id.overlay_status);
-    MaterialButton btn = view.findViewById(R.id.overlay_permission_btn);
-    boolean has = Settings.canDrawOverlays(requireContext());
-    status.setText(has ? R.string.status_authorized : R.string.status_not_authorized);
-    btn.setVisibility(has ? View.GONE : View.VISIBLE);
-    _updatePermissionsCard(view);
-  }
-
-  private void _updatePermissionsCard(View view) {
-    TextView title = view.findViewById(R.id.permissions_status_title);
-    TextView detail = view.findViewById(R.id.permissions_status_detail);
-    ImageView icon = view.findViewById(R.id.permissions_status_icon);
-    boolean granted =
-        ShizukuUtils.hasShizukuStarted()
-            && ShizukuUtils.hasPermission()
-            && Settings.canDrawOverlays(requireContext());
-    title.setText(granted ? R.string.permissions_granted : R.string.permissions_not_granted);
-    detail.setText(
-        granted ? R.string.permissions_granted_detail : R.string.permissions_not_granted_detail);
-    icon.setImageResource(granted ? R.drawable.ic_check_circle : R.drawable.ic_error);
+  @Override
+  public void onPause() {
+    super.onPause();
+    requireView().getViewTreeObserver().removeOnWindowFocusChangeListener(focusListener);
   }
 
   private void _updateStatus(View view) {
-    int activeColor =
-        MaterialColors.getColor(view, com.google.android.material.R.attr.colorPrimary);
-    int inactiveColor =
-        MaterialColors.getColor(view, com.google.android.material.R.attr.colorOnSurfaceVariant);
+    MirrorUiState state = State.uiState.getValue();
+    String error = state == null ? null : state.errorStatusText;
+    boolean running = SunshineHost.isRunning();
 
-    // sunshine
-    TextView sunshineStatus = view.findViewById(R.id.sunshine_status);
-    ImageView sunshineIcon = view.findViewById(R.id.sunshine_icon);
-    boolean sunshineActive = SunshineHost.isRunning();
-    boolean sunshineProjecting =
-        sunshineActive
-            && SunshineState.virtualDisplay != null;
-    if (sunshineProjecting) {
-      sunshineStatus.setText(R.string.sunshine_status_casting);
-    } else if (sunshineActive) {
-      sunshineStatus.setText(R.string.sunshine_status_waiting);
-    } else {
-      sunshineStatus.setText(R.string.sunshine_status_idle);
+    int icon = R.drawable.ic_error;
+    String title = getString(R.string.sunshine_status_idle);
+    String detail = getString(R.string.sunshine_status_idle_detail);
+    if (error != null) {
+      title = error;
+      detail = "";
+    } else if (running && State.captureStopped) {
+      title = getString(R.string.status_capture_stopped);
+      detail = getString(R.string.status_capture_stopped_detail);
+    } else if (running && SunshineState.virtualDisplay != null) {
+      icon = R.drawable.ic_check_circle;
+      title = getString(R.string.sunshine_status_casting);
+      detail = getString(R.string.sunshine_status_casting_detail);
+    } else if (running) {
+      icon = R.drawable.ic_sync;
+      title = getString(R.string.sunshine_status_waiting);
+      detail = getString(R.string.status_waiting_detail, Pref.getSunshineDeviceName());
     }
-    sunshineIcon.setImageTintList(
-        ColorStateList.valueOf(sunshineProjecting ? activeColor : inactiveColor));
+    ((ImageView) view.findViewById(R.id.status_icon)).setImageResource(icon);
+    ((TextView) view.findViewById(R.id.status_title)).setText(title);
+    TextView detailText = view.findViewById(R.id.status_detail);
+    detailText.setText(detail);
+    detailText.setVisibility(detail.isEmpty() ? View.GONE : View.VISIBLE);
 
-    // airplay
-    TextView airplayStatus = view.findViewById(R.id.airplay_status);
-    ImageView airplayIcon = view.findViewById(R.id.airplay_icon);
-    AirPlayService airplay = AirPlayService.getInstance();
-    boolean airplayConnected = airplay != null && airplay.isConnected();
-    if (airplayConnected) {
-      airplayStatus.setText(R.string.airplay_connected);
+    Set<String> ips = SunshineHost.getWifiIpAddresses(requireContext());
+    ((TextView) view.findViewById(R.id.status_ip))
+        .setText(
+            ips.isEmpty()
+                ? getString(R.string.status_no_network)
+                : getString(R.string.status_ip, String.join("\n", ips)));
+
+    // stop also recovers from an error because it restarts the app
+    boolean canStop = running || error != null;
+    view.findViewById(R.id.start_btn).setVisibility(canStop ? View.GONE : View.VISIBLE);
+    view.findViewById(R.id.stop_btn).setVisibility(canStop ? View.VISIBLE : View.GONE);
+
+    boolean hasMicrophone =
+        requireContext().checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+            == PackageManager.PERMISSION_GRANTED;
+    view.findViewById(R.id.microphone_card).setVisibility(hasMicrophone ? View.GONE : View.VISIBLE);
+  }
+
+  private void _updateProfile(View view) {
+    Profile profile = Pref.getProfile();
+    MaterialButtonToggleGroup group = view.findViewById(R.id.profile_group);
+    if (profile == null) {
+      group.clearChecked();
     } else {
-      airplayStatus.setText(R.string.airplay_no_devices);
+      group.check(_buttonFor(profile));
     }
-    airplayIcon.setImageTintList(
-        ColorStateList.valueOf(airplayConnected ? activeColor : inactiveColor));
+    _updateProfileText(view, profile);
+  }
 
-    // displaylink
-    TextView displaylinkStatus = view.findViewById(R.id.displaylink_status);
-    ImageView displaylinkIcon = view.findViewById(R.id.displaylink_icon);
-    boolean displaylinkImported = ApkImporter.areLibsImported(requireContext());
-    boolean displaylinkActive = DisplaylinkState.instance.getVirtualDisplay() != null;
-    if (displaylinkActive) {
-      displaylinkStatus.setText(R.string.displaylink_libs_status_active);
-    } else if (displaylinkImported) {
-      displaylinkStatus.setText(R.string.displaylink_libs_status_imported);
-    } else {
-      displaylinkStatus.setText(R.string.displaylink_libs_status_missing);
+  private void _updateProfileText(View view, @Nullable Profile profile) {
+    int host = R.string.profile_custom_desc;
+    int tablet = 0;
+    if (profile == Profile.MOVIES) {
+      host = R.string.profile_movies_desc;
+      tablet = R.string.profile_movies_tablet;
+    } else if (profile == Profile.GAMES) {
+      host = R.string.profile_games_desc;
+      tablet = R.string.profile_games_tablet;
+    } else if (profile == Profile.SAVER) {
+      host = R.string.profile_saver_desc;
+      tablet = R.string.profile_saver_tablet;
     }
-    displaylinkIcon.setImageTintList(
-        ColorStateList.valueOf(displaylinkActive ? activeColor : inactiveColor));
+    ((TextView) view.findViewById(R.id.profile_desc)).setText(host);
+    view.findViewById(R.id.tablet_card).setVisibility(tablet == 0 ? View.GONE : View.VISIBLE);
+    if (tablet != 0) {
+      ((TextView) view.findViewById(R.id.tablet_settings)).setText(tablet);
+    }
+  }
 
-    // touchscreen
-    View touchscreenRow = view.findViewById(R.id.touchscreen_row);
-    TextView touchscreenStatus = view.findViewById(R.id.touchscreen_status);
-    boolean touchscreenAvailable = MirrorTouchscreenBridge.getDefaultTarget() != null;
-    touchscreenStatus.setText(
-        touchscreenAvailable
-            ? R.string.touchscreen_control_desc
-            : R.string.touchscreen_control_desc_unavailable);
-    touchscreenRow.setEnabled(touchscreenAvailable);
-    touchscreenRow.setAlpha(touchscreenAvailable ? 1f : 0.38f);
+  private static int _buttonFor(Profile profile) {
+    switch (profile) {
+      case MOVIES:
+        return R.id.profile_movies_btn;
+      case SAVER:
+        return R.id.profile_saver_btn;
+      default:
+        return R.id.profile_games_btn;
+    }
+  }
+
+  private static Profile _profileFor(int buttonId) {
+    for (Profile profile : Profile.values()) {
+      if (_buttonFor(profile) == buttonId) {
+        return profile;
+      }
+    }
+    return Profile.DEFAULT;
   }
 }

@@ -96,16 +96,16 @@ public class MainActivity extends AppCompatActivity {
                   State.resumeJob();
                   return;
                 }
-                State.getMediaProjection()
-                    .registerCallback(
-                        new MediaProjection.Callback() {
-                          @Override
-                          public void onStop() {
-                            super.onStop();
-                            State.log("MediaProjection onStop callback");
-                          }
-                        },
-                        null);
+                MediaProjection projection = State.getMediaProjection();
+                projection.registerCallback(
+                    new MediaProjection.Callback() {
+                      @Override
+                      public void onStop() {
+                        super.onStop();
+                        State.onCaptureStopped(projection);
+                      }
+                    },
+                    null);
                 State.resumeJob();
                 State.fireProjectionReady();
               }
@@ -186,6 +186,7 @@ public class MainActivity extends AppCompatActivity {
     EdgeToEdge.enable(this);
     super.onCreate(savedInstanceState);
     State.setCurrentActivity(this);
+    Pref.applyDefaultProfileOnce();
     getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
     Shizuku.addRequestPermissionResultListener(requestPermissionResultListener);
@@ -216,6 +217,8 @@ public class MainActivity extends AppCompatActivity {
             .build();
     NavigationUI.setupActionBarWithNavController(this, navController, appBarConfig);
     NavigationUI.setupWithNavController(bottomNav, navController);
+    bottomNav.setOnItemReselectedListener(
+        item -> navController.popBackStack(item.getItemId(), false));
     crossAppBackCallback =
         new OnBackPressedCallback(false) {
           @Override

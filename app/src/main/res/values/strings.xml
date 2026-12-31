@@ -5,7 +5,7 @@
     <string name="tab_logs">Logs</string>
     <string name="export">Export</string>
     <string name="clear">Clear</string>
-    <string name="tab_settings">Settings</string>
+    <string name="tab_settings">Advanced</string>
     <string name="tab_airplay">AirPlay</string>
     <string name="tab_displaylink">DisplayLink</string>
     <string name="displaylink_libs_status_imported">Libraries imported</string>
@@ -13,11 +13,6 @@
     <string name="displaylink_libs_status_active">Active</string>
     <string name="displaylink_libs_detail_imported">DisplayLink USB display support is ready</string>
 
-    <!-- Permissions status card -->
-    <string name="permissions_granted">Ready</string>
-    <string name="permissions_granted_detail">All permissions granted</string>
-    <string name="permissions_not_granted">Missing permissions</string>
-    <string name="permissions_not_granted_detail">Certain features will not work</string>
     <string name="local_network_required">Local network permission required</string>
 
     <!-- Settings section headers -->
@@ -29,14 +24,12 @@
     <string name="section_sunshine">Sunshine Settings</string>
     <string name="section_displaylink_libraries">DisplayLink Libraries</string>
 
-    <string name="section_sunshine_controls">Controls</string>
-    <string name="start">Start Sunshine Server</string>
+    <string name="start">Start</string>
     <string name="stop">Stop</string>
     <!-- Sunshine status -->
     <string name="sunshine_status_idle">Sunshine not running</string>
     <string name="sunshine_status_idle_detail">Tap Start to begin streaming</string>
     <string name="sunshine_status_waiting">Waiting for connection</string>
-    <string name="sunshine_status_waiting_detail">Connect from Moonlight client</string>
     <string name="sunshine_status_casting">Sunshine active</string>
     <string name="sunshine_status_casting_detail">Streaming to connected client</string>
 
@@ -72,7 +65,7 @@
     <string name="version_format">Version: %1$s (Android %2$s)</string>
     <string name="version_unknown">Version: Unknown</string>
     <string name="export_log_needs_shizuku">Exporting log files requires Shizuku permission</string>
-    <string name="website_label">Source: github.com/jqssun/android-display-mirror</string>
+    <string name="website_label">Based on Mirror (GPL-3.0): github.com/jqssun/android-display-mirror</string>
 
     <!-- fragment_home -->
     <string name="shizuku_permission_status">Shizuku</string>
@@ -133,15 +126,15 @@
     <string name="input_to_external_display">Send input to external display</string>
     <string name="input_to_external_display_desc">Route remote keyboard, mouse, touch, and controller input to the external display instead of the device screen.</string>
     <string name="auto_match_aspect_ratio">Match external display aspect ratio</string>
-    <string name="auto_match_aspect_ratio_desc">Adjust built-in screen to match the external display aspect ratio in mirror mode.</string>
+    <string name="auto_match_aspect_ratio_desc">Adjust built-in screen to match the external display aspect ratio in mirror mode. Requires Shizuku.</string>
     <string name="prevent_auto_lock">Prevent auto-lock</string>
-    <string name="prevent_auto_lock_desc">Modifies the system screen timeout setting.</string>
+    <string name="prevent_auto_lock_desc">Modifies the system screen timeout setting. Requires Shizuku.</string>
     <string name="use_global_audio_capture">Use global audio capture</string>
-    <string name="use_global_audio_capture_desc">Capture all audio output via REMOTE_SUBMIX, including unsupported content.</string>
+    <string name="use_global_audio_capture_desc">Capture all audio output via REMOTE_SUBMIX, including unsupported content. Requires Shizuku and Android 12.</string>
     <string name="auto_connect_sunshine">Auto-connect Moonlight (Beta)</string>
     <string name="auto_connect_sunshine_desc">Proactively send a JSON connect request to the Moonlight client. Requires a fork with the autostart listener. Not compatible with standard Moonlight.</string>
     <string name="show_sunshine_cursor">Show cursor location</string>
-    <string name="show_sunshine_cursor_desc">Show a cursor overlay on the device screen for Moonlight mouse input.</string>
+    <string name="show_sunshine_cursor_desc">Show a cursor overlay on the device screen for Moonlight mouse input. Requires permission to display over other apps.</string>
     <string name="sunshine_h265">Use H.265 (HEVC)</string>
     <string name="sunshine_h265_desc">Stream in H.265 when this device supports it. Turn off to force H.264 instead.</string>
     <string name="sunshine_device_name">Device name</string>
@@ -177,7 +170,7 @@
     <string name="manual_input_client_title">Manual input client</string>
 
     <!-- MainActivity status -->
-    <string name="mirror_app_name">Mirror</string>
+    <string name="mirror_app_name">Espejo</string>
     <string name="projection_service_running">Screen projection active</string>
     <string name="projection_channel_name">Screen Projection</string>
 
@@ -204,4 +197,42 @@
     <string name="presenter_missing_firmware">DisplayLink Presenter has no firmware files</string>
     <string name="about_displaylink_legal_notice">This app uses publicly available drivers to support DisplayLink\u00ae devices. Users should comply with the relevant licensing terms of Synaptics when using DisplayLink\u00ae related features. This app is not affiliated with Synaptics.</string>
 
+    <!-- Main screen -->
+    <string name="section_profile">Profile</string>
+    <string name="profile_movies">Movies</string>
+    <string name="profile_games">Games</string>
+    <string name="profile_saver">Saver</string>
+    <string name="profile_movies_desc">On this phone: mirrors the screen and zooms in to remove black borders. Applies to the next connection.</string>
+    <string name="profile_games_desc">On this phone: mirrors the screen without extra adjustments. Applies to the next connection.</string>
+    <string name="profile_saver_desc">On this phone it works like Games. The savings come from choosing a lower quality on the tablet.</string>
+    <string name="profile_custom_desc">Custom: you changed settings in Advanced. Tap a profile to use its values.</string>
+    <string name="tablet_settings_title">Choose this in Moonlight, on the tablet</string>
+    <string name="profile_movies_tablet">Resolution: 1080p
+Frame rate: 60 FPS
+Bitrate: 20 Mbps
+Frame pacing: Balanced</string>
+    <string name="profile_games_tablet">Resolution: 720p
+Frame rate: 60 FPS
+Bitrate: 10 Mbps
+Frame pacing: Prefer lowest latency</string>
+    <string name="profile_saver_tablet">Resolution: 720p
+Frame rate: 60 FPS
+Bitrate: 5 Mbps
+Frame pacing: Balanced</string>
+    <string name="status_waiting_detail">On the tablet, open Moonlight and choose “%s”. If it is not listed, add the IP address.</string>
+    <string name="status_ip">IP address: %s</string>
+    <string name="status_no_network">No network: turn on the hotspot or connect to Wi-Fi</string>
+    <string name="status_capture_stopped">Capture stopped</string>
+    <string name="status_capture_stopped_detail">Android can end it when the screen is locked. Tap Stop and then Start.</string>
+    <string name="microphone_missing">Microphone permission is missing. Without it, the tablet may not receive video or audio.</string>
+    <string name="open_permissions">Open settings</string>
+    <string name="shizuku_note">Shizuku is optional. Settings marked “Requires Shizuku” stay off until you authorize it.</string>
+    <string name="section_sunshine_desc">Device name, H.265 video, cursor and remote control</string>
+    <string name="manage_system_display_settings_desc">Opens the Extend app, which must be installed separately.</string>
+    <string name="change_display_flags_desc">Android options for the virtual display. Change them only if you know what they do. Requires Shizuku.</string>
+    <string name="reset_settings">Reset settings</string>
+    <string name="reset_settings_title">Reset all settings?</string>
+    <string name="reset_settings_message">The Games profile will be used and your changes in Advanced will be lost. Paired devices are kept.</string>
+    <string name="reset_settings_done">Settings were reset</string>
+    <string name="fork_label">This version: github.com/cantedavid00-afk/android-display-mirror</string>
 </resources>

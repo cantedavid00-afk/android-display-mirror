@@ -33,6 +33,8 @@ public class State {
   private static MediaProjection mediaProjection;
   public static MediaProjection mediaProjectionInUse;
   public static volatile IUserService userService;
+  // Android ended the capture on its own, for example when the screen was locked
+  public static boolean captureStopped;
 
   public static MainActivity getCurrentActivity() {
     if (currentActivity == null) {
@@ -217,6 +219,16 @@ public class State {
       Log.d("State", "MediaProjection acquired");
       mediaProjection = newMediaProjection;
       mediaProjectionInUse = newMediaProjection;
+      captureStopped = false;
+    }
+  }
+
+  // a replaced projection also reports onStop, only the one in use matters
+  public static void onCaptureStopped(MediaProjection stopped) {
+    State.log("MediaProjection onStop callback");
+    if (stopped == mediaProjectionInUse) {
+      captureStopped = true;
+      refreshMainActivity();
     }
   }
 

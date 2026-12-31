@@ -8,26 +8,20 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
-import android.widget.TextView;
 import androidx.fragment.app.Fragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import io.github.jqssun.displaymirror.MainActivity;
-import io.github.jqssun.displaymirror.MirrorUiState;
 import io.github.jqssun.displaymirror.Pref;
 import io.github.jqssun.displaymirror.R;
 import io.github.jqssun.displaymirror.State;
-import io.github.jqssun.displaymirror.job.ExitAll;
 import java.util.ArrayList;
 import java.util.List;
 
 public class SunshineFragment extends Fragment {
-  private MaterialButton startBtn, stopBtn, manageDisplayBtn;
-  private ImageView statusIcon;
-  private TextView statusTitle, statusDetail;
+  private MaterialButton manageDisplayBtn;
   private SharedPreferences preferences;
 
   @Override
@@ -47,15 +41,8 @@ public class SunshineFragment extends Fragment {
     View view = inflater.inflate(R.layout.fragment_sunshine, container, false);
     preferences = requireContext().getSharedPreferences(Pref.PREF_NAME, Context.MODE_PRIVATE);
 
-    statusIcon = view.findViewById(R.id.sunshine_status_icon);
-    statusTitle = view.findViewById(R.id.sunshine_status_title);
-    statusDetail = view.findViewById(R.id.sunshine_status_detail);
-    startBtn = view.findViewById(R.id.start_btn);
-    stopBtn = view.findViewById(R.id.stop_btn);
     manageDisplayBtn = view.findViewById(R.id.manage_display_btn);
 
-    startBtn.setOnClickListener(v -> ((MainActivity) requireActivity()).startSunshine());
-    stopBtn.setOnClickListener(v -> ExitAll.execute(requireActivity(), true));
     manageDisplayBtn.setOnClickListener(
         v ->
             ((MainActivity) requireActivity())
@@ -65,7 +52,11 @@ public class SunshineFragment extends Fragment {
     // sunshine settings
     _initSunshineSettings(view);
 
-    State.uiState.observe(getViewLifecycleOwner(), this::_updateUI);
+    State.uiState.observe(
+        getViewLifecycleOwner(),
+        state ->
+            manageDisplayBtn.setVisibility(
+                SunshineState.getVirtualDisplayId() > 0 ? View.VISIBLE : View.GONE));
     return view;
   }
 
@@ -99,6 +90,7 @@ public class SunshineFragment extends Fragment {
 
     MaterialSwitch inputToExternalDisplayCheckbox =
         view.findViewById(R.id.input_to_external_display_checkbox);
+    inputToExternalDisplayCheckbox.setSaveEnabled(false);
     inputToExternalDisplayCheckbox.setChecked(Pref.getSunshineInputToExternalDisplay());
     inputToExternalDisplayCheckbox.setOnCheckedChangeListener(
         (b, c) ->
@@ -110,6 +102,7 @@ public class SunshineFragment extends Fragment {
     Spinner clientSpinner = view.findViewById(R.id.client_spinner);
     MaterialButton connectClientButton = view.findViewById(R.id.connect_client_button);
 
+    showCursorCheckbox.setSaveEnabled(false);
     showCursorCheckbox.setChecked(Pref.getSunshineShowCursor());
     showCursorCheckbox.setOnCheckedChangeListener(
         (b, c) -> {
@@ -118,6 +111,8 @@ public class SunshineFragment extends Fragment {
         });
 
     MaterialSwitch h265Checkbox = view.findViewById(R.id.sunshine_h265_checkbox);
+    // a restored view state could undo a profile change
+    h265Checkbox.setSaveEnabled(false);
     h265Checkbox.setChecked(Pref.getSunshineH265());
     h265Checkbox.setOnCheckedChangeListener(
         (b, c) -> {
@@ -126,6 +121,7 @@ public class SunshineFragment extends Fragment {
         });
 
     boolean autoConnect = Pref.getSunshineAutoConnectClient();
+    autoConnectCheckbox.setSaveEnabled(false);
     autoConnectCheckbox.setChecked(autoConnect);
     clientConnectionContainer.setVisibility(autoConnect ? View.VISIBLE : View.GONE);
     autoConnectCheckbox.setOnCheckedChangeListener(
@@ -155,47 +151,6 @@ public class SunshineFragment extends Fragment {
         });
   }
 
-  private void _updateUI(MirrorUiState state) {
-    if (state.errorStatusText != null) {
-      statusIcon.setImageResource(R.drawable.ic_error);
-      statusTitle.setText(state.errorStatusText);
-      statusDetail.setText("");
-      startBtn.setVisibility(View.GONE);
-      stopBtn.setVisibility(View.GONE);
-      return;
-    }
-
-    if (!SunshineHost.isRunning()) {
-      statusIcon.setImageResource(R.drawable.ic_error);
-      statusTitle.setText(R.string.sunshine_status_idle);
-      statusDetail.setText(R.string.sunshine_status_idle_detail);
-    } else {
-      boolean isProjecting = SunshineState.virtualDisplay != null;
-      if (isProjecting) {
-        statusIcon.setImageResource(R.drawable.ic_check_circle);
-        statusTitle.setText(R.string.sunshine_status_casting);
-        statusDetail.setText(R.string.sunshine_status_casting_detail);
-      } else {
-        statusIcon.setImageResource(R.drawable.ic_sync);
-        statusTitle.setText(R.string.sunshine_status_waiting);
-        StringBuilder detail =
-            new StringBuilder(getString(R.string.sunshine_status_waiting_detail));
-        try {
-          for (String ip : SunshineHost.getWifiIpAddresses(requireContext())) {
-            detail.append("\nIP: ").append(ip);
-          }
-        } catch (Throwable e) {
-          /* ignore */
-        }
-        statusDetail.setText(detail);
-      }
-    }
-
-    startBtn.setVisibility(state.startBtnVisibility ? View.VISIBLE : View.GONE);
-    stopBtn.setVisibility(state.stopBtnVisibility ? View.VISIBLE : View.GONE);
-    manageDisplayBtn.setVisibility(SunshineState.getVirtualDisplayId() > 0 ? View.VISIBLE : View.GONE);
-  }
-
   private void _loadClientList(Spinner spinner) {
     String selectedClient = Pref.getSunshineSelectedClient();
     List<String> clients = new ArrayList<>();
@@ -217,5 +172,4 @@ public class SunshineFragment extends Fragment {
       }
     }
   }
-
 }

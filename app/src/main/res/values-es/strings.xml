@@ -6,7 +6,7 @@
     <string name="tab_logs">Registro</string>
     <string name="export">Exportar</string>
     <string name="clear">Borrar</string>
-    <string name="tab_settings">Ajustes</string>
+    <string name="tab_settings">Avanzado</string>
     <string name="tab_airplay">AirPlay</string>
     <string name="tab_displaylink">DisplayLink</string>
     <string name="displaylink_libs_status_imported">Bibliotecas importadas</string>
@@ -14,11 +14,6 @@
     <string name="displaylink_libs_status_active">Activo</string>
     <string name="displaylink_libs_detail_imported">Todo listo para usar pantallas USB con DisplayLink</string>
 
-    <!-- Tarjeta de permisos -->
-    <string name="permissions_granted">Listo</string>
-    <string name="permissions_granted_detail">Todos los permisos están concedidos</string>
-    <string name="permissions_not_granted">Faltan permisos</string>
-    <string name="permissions_not_granted_detail">Algunas funciones no estarán disponibles</string>
     <string name="local_network_required">Se necesita el permiso de red local</string>
 
     <!-- Secciones de ajustes -->
@@ -30,14 +25,12 @@
     <string name="section_sunshine">Ajustes de Sunshine</string>
     <string name="section_displaylink_libraries">Bibliotecas de DisplayLink</string>
 
-    <string name="section_sunshine_controls">Controles</string>
-    <string name="start">Iniciar servidor Sunshine</string>
+    <string name="start">Iniciar</string>
     <string name="stop">Detener</string>
     <!-- Estado de Sunshine -->
     <string name="sunshine_status_idle">Sunshine está detenido</string>
     <string name="sunshine_status_idle_detail">Toca Iniciar para empezar a transmitir</string>
     <string name="sunshine_status_waiting">Esperando conexión</string>
-    <string name="sunshine_status_waiting_detail">Conéctate desde Moonlight</string>
     <string name="sunshine_status_casting">Sunshine está activo</string>
     <string name="sunshine_status_casting_detail">Transmitiendo al dispositivo conectado</string>
 
@@ -73,7 +66,7 @@
     <string name="version_format">Versión: %1$s (Android %2$s)</string>
     <string name="version_unknown">Versión: desconocida</string>
     <string name="export_log_needs_shizuku">Para exportar los registros se necesita el permiso de Shizuku</string>
-    <string name="website_label">Código fuente: github.com/jqssun/android-display-mirror</string>
+    <string name="website_label">Basada en Mirror (GPL-3.0): github.com/jqssun/android-display-mirror</string>
 
     <!-- Shizuku -->
     <string name="shizuku_permission_status">Shizuku</string>
@@ -120,15 +113,15 @@
     <string name="input_to_external_display">Enviar los controles a la pantalla externa</string>
     <string name="input_to_external_display_desc">Envía el teclado, el mouse, el toque y el control remotos a la pantalla externa en lugar de a la de este dispositivo.</string>
     <string name="auto_match_aspect_ratio">Igualar la proporción de la pantalla externa</string>
-    <string name="auto_match_aspect_ratio_desc">Al duplicar, ajusta la pantalla de este dispositivo a la proporción de la pantalla externa.</string>
+    <string name="auto_match_aspect_ratio_desc">Al duplicar, ajusta la pantalla de este dispositivo a la proporción de la pantalla externa. Requiere Shizuku.</string>
     <string name="prevent_auto_lock">Evitar el bloqueo automático</string>
-    <string name="prevent_auto_lock_desc">Cambia el tiempo de espera de la pantalla en los ajustes del sistema.</string>
+    <string name="prevent_auto_lock_desc">Cambia el tiempo de espera de la pantalla en los ajustes del sistema. Requiere Shizuku.</string>
     <string name="use_global_audio_capture">Capturar todo el audio</string>
-    <string name="use_global_audio_capture_desc">Captura todo el audio del dispositivo mediante REMOTE_SUBMIX, incluso el de apps que no permiten la captura normal.</string>
+    <string name="use_global_audio_capture_desc">Captura todo el audio del dispositivo mediante REMOTE_SUBMIX, incluso el de apps que no permiten la captura normal. Requiere Shizuku y Android 12.</string>
     <string name="auto_connect_sunshine">Conectar Moonlight automáticamente (beta)</string>
     <string name="auto_connect_sunshine_desc">Envía una solicitud de conexión al dispositivo con Moonlight. Requiere una versión modificada de Moonlight con inicio automático. No funciona con la versión normal.</string>
     <string name="show_sunshine_cursor">Mostrar el cursor</string>
-    <string name="show_sunshine_cursor_desc">Muestra un cursor en la pantalla de este dispositivo cuando se usa el mouse desde Moonlight.</string>
+    <string name="show_sunshine_cursor_desc">Muestra un cursor en la pantalla de este dispositivo cuando se usa el mouse desde Moonlight. Requiere el permiso para mostrar sobre otras apps.</string>
     <string name="sunshine_h265">Usar H.265 (HEVC)</string>
     <string name="sunshine_h265_desc">Transmite en H.265 si este dispositivo es compatible. Desactívalo para usar siempre H.264.</string>
     <string name="sunshine_device_name">Nombre del dispositivo</string>
@@ -164,7 +157,7 @@
     <string name="manual_input_client_title">Agregar un dispositivo a mano</string>
 
     <!-- Estado de la app -->
-    <string name="mirror_app_name">Mirror</string>
+    <string name="mirror_app_name">Espejo</string>
     <string name="projection_service_running">Captura de pantalla activa</string>
     <string name="projection_channel_name">Captura de pantalla</string>
 
@@ -191,4 +184,42 @@
     <string name="presenter_missing_firmware">DisplayLink Presenter no tiene archivos de firmware</string>
     <string name="about_displaylink_legal_notice">Esta app usa controladores disponibles públicamente para funcionar con dispositivos DisplayLink\u00ae. Al usar las funciones de DisplayLink\u00ae, debes cumplir los términos de licencia de Synaptics. Esta app no está afiliada a Synaptics.</string>
 
+    <!-- Pantalla principal -->
+    <string name="section_profile">Perfil</string>
+    <string name="profile_movies">Películas</string>
+    <string name="profile_games">Juegos</string>
+    <string name="profile_saver">Ahorro</string>
+    <string name="profile_movies_desc">En este celular: duplica la pantalla y acerca la imagen para quitar los bordes negros. Se aplica en la próxima conexión.</string>
+    <string name="profile_games_desc">En este celular: duplica la pantalla sin ajustes adicionales. Se aplica en la próxima conexión.</string>
+    <string name="profile_saver_desc">En este celular funciona igual que Juegos. El ahorro viene de elegir menos calidad en la tablet.</string>
+    <string name="profile_custom_desc">Personalizado: cambiaste ajustes en Avanzado. Toca un perfil para usar sus valores.</string>
+    <string name="tablet_settings_title">Elige esto en Moonlight, en la tablet</string>
+    <string name="profile_movies_tablet">Resolución: 1080p
+Tasa de cuadros: 60 FPS
+Bitrate: 20 Mbps
+Ritmo de cuadros: Equilibrado</string>
+    <string name="profile_games_tablet">Resolución: 720p
+Tasa de cuadros: 60 FPS
+Bitrate: 10 Mbps
+Ritmo de cuadros: Preferir la menor latencia posible</string>
+    <string name="profile_saver_tablet">Resolución: 720p
+Tasa de cuadros: 60 FPS
+Bitrate: 5 Mbps
+Ritmo de cuadros: Equilibrado</string>
+    <string name="status_waiting_detail">En la tablet, abre Moonlight y elige «%s». Si no aparece, agrega la dirección IP.</string>
+    <string name="status_ip">Dirección IP: %s</string>
+    <string name="status_no_network">Sin red: activa el hotspot o conéctate a una red Wi-Fi</string>
+    <string name="status_capture_stopped">La captura se detuvo</string>
+    <string name="status_capture_stopped_detail">Android puede cortarla al bloquear la pantalla. Toca Detener y luego Iniciar.</string>
+    <string name="microphone_missing">Falta el permiso de micrófono. Sin él, la tablet puede quedarse sin video ni audio.</string>
+    <string name="open_permissions">Abrir ajustes</string>
+    <string name="shizuku_note">Shizuku es opcional. Los ajustes que dicen «Requiere Shizuku» no se pueden usar hasta que lo autorices.</string>
+    <string name="section_sunshine_desc">Nombre del dispositivo, video H.265, cursor y control remoto</string>
+    <string name="manage_system_display_settings_desc">Abre la app Extend, que se instala por separado.</string>
+    <string name="change_display_flags_desc">Opciones de Android para la pantalla virtual. Cámbialas solo si sabes qué hacen. Requiere Shizuku.</string>
+    <string name="reset_settings">Restablecer valores</string>
+    <string name="reset_settings_title">¿Restablecer todos los ajustes?</string>
+    <string name="reset_settings_message">Se usará el perfil Juegos y se perderán tus cambios en Avanzado. Los dispositivos emparejados se conservan.</string>
+    <string name="reset_settings_done">Se restablecieron los ajustes</string>
+    <string name="fork_label">Esta versión: github.com/cantedavid00-afk/android-display-mirror</string>
 </resources>

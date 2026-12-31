@@ -42,7 +42,72 @@ public class Pref {
   public static final String KEY_DISPLAYLINK_HEIGHT = "displaylink_height";
   public static final String KEY_DISPLAYLINK_REFRESH_RATE = "displaylink_refresh_rate";
 
+  // last profile chosen on the main screen
+  public static final String KEY_PROFILE = "profile";
+
+  // what the user can change; paired devices, known clients and runtime markers are kept
+  private static final String[] USER_SETTINGS = {
+    KEY_PROFILE,
+    KEY_TRUSTED_DISPLAY,
+    KEY_MIRROR_ONLY,
+    KEY_ROTATE_WITH_CONTENT,
+    KEY_CROP_BLACK_BORDERS,
+    KEY_AUTO_MATCH_ASPECT_RATIO,
+    KEY_PREVENT_AUTO_LOCK,
+    KEY_CUSTOM_DISPLAY_FLAGS_ENABLED,
+    KEY_CUSTOM_DISPLAY_FLAGS,
+    KEY_USE_GLOBAL_AUDIO_CAPTURE,
+    KEY_SUNSHINE_INPUT_TO_EXTERNAL_DISPLAY,
+    KEY_SUNSHINE_SHOW_CURSOR,
+    KEY_SUNSHINE_H265,
+    KEY_SUNSHINE_AUTO_CONNECT_CLIENT,
+    KEY_SUNSHINE_DEVICE_NAME,
+    KEY_AIRPLAY1_MODE,
+    KEY_AIRPLAY_WIDTH,
+    KEY_AIRPLAY_HEIGHT,
+    KEY_AIRPLAY_REFRESH_RATE,
+    KEY_DISPLAYLINK_WIDTH,
+    KEY_DISPLAYLINK_HEIGHT,
+    KEY_DISPLAYLINK_REFRESH_RATE,
+  };
+
   public static boolean doNotAutoStartSunshine;
+
+  /** active profile, null when its settings were changed by hand */
+  public static Profile getProfile() {
+    return Profile.resolve(getString(KEY_PROFILE, ""), key -> getBoolean(key, false));
+  }
+
+  public static void applyProfile(Profile profile) {
+    SharedPreferences preferences = getPreferences();
+    if (preferences != null) {
+      _putProfile(preferences.edit(), profile).apply();
+    }
+  }
+
+  public static void applyDefaultProfileOnce() {
+    if (getString(KEY_PROFILE, "").isEmpty()) {
+      applyProfile(Profile.DEFAULT);
+    }
+  }
+
+  public static void resetUserSettings() {
+    SharedPreferences preferences = getPreferences();
+    if (preferences == null) {
+      return;
+    }
+    SharedPreferences.Editor editor = preferences.edit();
+    for (String key : USER_SETTINGS) {
+      editor.remove(key);
+    }
+    _putProfile(editor, Profile.DEFAULT).apply();
+  }
+
+  private static SharedPreferences.Editor _putProfile(
+      SharedPreferences.Editor editor, Profile profile) {
+    profile.hostSettings().forEach(editor::putBoolean);
+    return editor.putString(KEY_PROFILE, profile.name());
+  }
 
   public static boolean getTrustedDisplay() {
     return getBoolean(KEY_TRUSTED_DISPLAY, true);

@@ -71,16 +71,16 @@ public class ProjectionService extends Service {
         State.log("failed to get media projection");
         return START_NOT_STICKY;
       }
-      State.getMediaProjection()
-          .registerCallback(
-              new MediaProjection.Callback() {
-                @Override
-                public void onStop() {
-                  super.onStop();
-                  State.log("MediaProjection onStop callback");
-                }
-              },
-              null);
+      MediaProjection projection = State.getMediaProjection();
+      projection.registerCallback(
+          new MediaProjection.Callback() {
+            @Override
+            public void onStop() {
+              super.onStop();
+              State.onCaptureStopped(projection);
+            }
+          },
+          null);
       State.resumeJob();
       State.fireProjectionReady();
     } else {
