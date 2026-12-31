@@ -134,7 +134,7 @@ public class OverviewFragment extends Fragment {
         .setText(
             ips.isEmpty()
                 ? getString(R.string.status_no_network)
-                : getString(R.string.status_ip, String.join("\n", ips)));
+                : getString(R.string.status_ip, String.join(", ", ips)));
 
     // stop also recovers from an error because it restarts the app
     boolean canStop = running || error != null;

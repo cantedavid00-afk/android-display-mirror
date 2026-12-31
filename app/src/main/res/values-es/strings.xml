@@ -192,18 +192,9 @@
     <string name="profile_saver_desc">En este celular funciona igual que Juegos. El ahorro viene de elegir menos calidad en la tablet.</string>
     <string name="profile_custom_desc">Personalizado: cambiaste ajustes en Avanzado. Toca un perfil para usar sus valores.</string>
     <string name="tablet_settings_title">Elige esto en Moonlight, en la tablet</string>
-    <string name="profile_movies_tablet">Resolución: 1080p
-Tasa de cuadros: 60 FPS
-Bitrate: 20 Mbps
-Ritmo de cuadros: Equilibrado</string>
-    <string name="profile_games_tablet">Resolución: 720p
-Tasa de cuadros: 60 FPS
-Bitrate: 10 Mbps
-Ritmo de cuadros: Preferir la menor latencia posible</string>
-    <string name="profile_saver_tablet">Resolución: 720p
-Tasa de cuadros: 60 FPS
-Bitrate: 5 Mbps
-Ritmo de cuadros: Equilibrado</string>
+    <string name="profile_movies_tablet">Resolución: 1080p\nTasa de cuadros: 60 FPS\nBitrate: 20 Mbps\nRitmo de cuadros: Equilibrado</string>
+    <string name="profile_games_tablet">Resolución: 720p\nTasa de cuadros: 60 FPS\nBitrate: 10 Mbps\nRitmo de cuadros: Preferir la menor latencia posible</string>
+    <string name="profile_saver_tablet">Resolución: 720p\nTasa de cuadros: 60 FPS\nBitrate: 5 Mbps\nRitmo de cuadros: Equilibrado</string>
     <string name="status_waiting_detail">En la tablet, abre Moonlight y elige «%s». Si no aparece, agrega la dirección IP.</string>
     <string name="status_ip">Dirección IP: %s</string>
     <string name="status_no_network">Sin red: activa el hotspot o conéctate a una red Wi-Fi</string>

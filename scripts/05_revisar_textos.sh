@@ -10,6 +10,7 @@ Compara res/values/strings.xml con res/values-es/strings.xml y falla si:
   - falta una clave, sobra una o hay una repetida;
   - se tradujo una clave marcada translatable="false";
   - no coinciden los parámetros (%s, %d, %1$s...);
+  - un texto tiene un salto de línea real, que Android ignora, en vez de \n;
   - hay texto visible escrito directo en un layout, un menú o un Toast.
 
   -h, --help  Muestra esta ayuda.
@@ -51,6 +52,8 @@ def leer(ruta):
             textos[nombre] = "".join(nodo.itertext())
         else:  # plurals o string-array
             textos[nombre] = "\n".join("".join(i.itertext()) for i in nodo)
+        if nodo.tag == "string" and "\n" in textos[nombre].strip():
+            errores.append(f"{ruta}: salto de línea real en {nombre}: Android lo ignora, usa \\\\n")
         if nodo.get("translatable") == "false":
             fijos.add(nombre)
     return textos, fijos

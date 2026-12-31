@@ -205,18 +205,9 @@
     <string name="profile_saver_desc">On this phone it works like Games. The savings come from choosing a lower quality on the tablet.</string>
     <string name="profile_custom_desc">Custom: you changed settings in Advanced. Tap a profile to use its values.</string>
     <string name="tablet_settings_title">Choose this in Moonlight, on the tablet</string>
-    <string name="profile_movies_tablet">Resolution: 1080p
-Frame rate: 60 FPS
-Bitrate: 20 Mbps
-Frame pacing: Balanced</string>
-    <string name="profile_games_tablet">Resolution: 720p
-Frame rate: 60 FPS
-Bitrate: 10 Mbps
-Frame pacing: Prefer lowest latency</string>
-    <string name="profile_saver_tablet">Resolution: 720p
-Frame rate: 60 FPS
-Bitrate: 5 Mbps
-Frame pacing: Balanced</string>
+    <string name="profile_movies_tablet">Resolution: 1080p\nFrame rate: 60 FPS\nBitrate: 20 Mbps\nFrame pacing: Balanced</string>
+    <string name="profile_games_tablet">Resolution: 720p\nFrame rate: 60 FPS\nBitrate: 10 Mbps\nFrame pacing: Prefer lowest latency</string>
+    <string name="profile_saver_tablet">Resolution: 720p\nFrame rate: 60 FPS\nBitrate: 5 Mbps\nFrame pacing: Balanced</string>
     <string name="status_waiting_detail">On the tablet, open Moonlight and choose “%s”. If it is not listed, add the IP address.</string>
     <string name="status_ip">IP address: %s</string>
     <string name="status_no_network">No network: turn on the hotspot or connect to Wi-Fi</string>
