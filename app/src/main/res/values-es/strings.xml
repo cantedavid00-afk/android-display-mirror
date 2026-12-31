@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pestañas -->
+    <string name="overview">Inicio</string>
+    <string name="tab_sunshine">Sunshine (Moonlight)</string>
+    <string name="tab_logs">Registro</string>
+    <string name="export">Exportar</string>
+    <string name="clear">Borrar</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="tab_airplay">AirPlay</string>
+    <string name="tab_displaylink">DisplayLink</string>
+    <string name="displaylink_libs_status_imported">Bibliotecas importadas</string>
+    <string name="displaylink_libs_status_missing">No se encontraron las bibliotecas</string>
+    <string name="displaylink_libs_status_active">Activo</string>
+    <string name="displaylink_libs_detail_imported">Todo listo para usar pantallas USB con DisplayLink</string>
+
+    <!-- Tarjeta de permisos -->
+    <string name="permissions_granted">Listo</string>
+    <string name="permissions_granted_detail">Todos los permisos están concedidos</string>
+    <string name="permissions_not_granted">Faltan permisos</string>
+    <string name="permissions_not_granted_detail">Algunas funciones no estarán disponibles</string>
+    <string name="local_network_required">Se necesita el permiso de red local</string>
+
+    <!-- Secciones de ajustes -->
+    <string name="section_permissions">Permisos</string>
+    <string name="section_display">Transmisión</string>
+    <string name="section_mirror">Duplicar pantalla</string>
+
+    <string name="section_input">Control</string>
+    <string name="section_sunshine">Ajustes de Sunshine</string>
+    <string name="section_displaylink_libraries">Bibliotecas de DisplayLink</string>
+
+    <string name="section_sunshine_controls">Controles</string>
+    <string name="start">Iniciar servidor Sunshine</string>
+    <string name="stop">Detener</string>
+    <!-- Estado de Sunshine -->
+    <string name="sunshine_status_idle">Sunshine está detenido</string>
+    <string name="sunshine_status_idle_detail">Toca Iniciar para empezar a transmitir</string>
+    <string name="sunshine_status_waiting">Esperando conexión</string>
+    <string name="sunshine_status_waiting_detail">Conéctate desde Moonlight</string>
+    <string name="sunshine_status_casting">Sunshine está activo</string>
+    <string name="sunshine_status_casting_detail">Transmitiendo al dispositivo conectado</string>
+
+    <!-- Uso de la pantalla -->
+    <string name="touchscreen_control">Pantalla táctil</string>
+    <string name="touchscreen_control_desc">Usa la pantalla de este dispositivo para controlar la pantalla virtual. Aquí verás lo mismo que en ella. Solo funciona mientras esta app sea la dueña de la pantalla virtual.</string>
+    <string name="touchscreen_control_desc_unavailable">Inicia una transmisión con pantalla virtual para usar este control</string>
+    <string name="exit_vertical">Salir</string>
+    <string name="back_vertical">Atrás</string>
+
+    <!-- Comunes -->
+    <string name="exit">Salir</string>
+    <string name="authorize">Autorizar</string>
+    <string name="ok">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="connect">Conectar</string>
+    <string name="width_label">Ancho</string>
+    <string name="height_label">Alto</string>
+    <string name="refresh_rate_label">Frecuencia de actualización</string>
+    <string name="manage_this_display">Administrar esta pantalla</string>
+    <string name="manage_system_display_settings">Administrar las pantallas del sistema</string>
+    <string name="extend_app_not_installed">Instala la app Extend para continuar</string>
+    <string name="touchscreen_unavailable">El control táctil ya no está disponible para esta pantalla.</string>
+    <!-- Estado de los permisos -->
+    <string name="status_not_started">Sin iniciar</string>
+    <string name="status_started_not_authorized_server">Sin autorizar (UID: %d)</string>
+    <string name="status_authorized_server">Autorizado (UID: %d)</string>
+    <string name="status_authorized">Autorizado</string>
+    <string name="status_not_authorized">Sin autorizar</string>
+    <string name="shizuku_uid_dropped">Shizuku se inició como root. Se usará el UID %d por compatibilidad.</string>
+
+    <!-- Acerca de -->
+    <string name="version_format">Versión: %1$s (Android %2$s)</string>
+    <string name="version_unknown">Versión: desconocida</string>
+    <string name="export_log_needs_shizuku">Para exportar los registros se necesita el permiso de Shizuku</string>
+    <string name="website_label">Código fuente: github.com/jqssun/android-display-mirror</string>
+
+    <!-- Shizuku -->
+    <string name="shizuku_permission_status">Shizuku</string>
+
+    <!-- Resolución -->
+    <string name="resolution_explanation">Esto solo cambia la resolución de salida del chip DisplayLink del adaptador. En las conexiones DisplayPort por USB-C, Android la elige automáticamente.</string>
+    <string name="preset_resolution">Predefinida</string>
+    <string name="preset_portrait">Vertical</string>
+    <string name="preset_landscape">Horizontal</string>
+
+    <!-- Conexión manual -->
+    <string name="ip_address">Dirección IP</string>
+    <string name="port">Puerto</string>
+
+    <!-- Ajustes de Mirror -->
+    <string name="overlay_status">Mostrar sobre otras apps</string>
+    <string name="trusted_display">Crear como pantalla virtual de confianza</string>
+    <string name="trusted_display_desc">Crea la pantalla virtual como pantalla de confianza. Así otras apps pueden configurar el teclado y usar más funciones. Requiere Shizuku.</string>
+    <string name="display_flags">Opciones de la pantalla virtual</string>
+    <string name="change_display_flags">Cambiar opciones de la pantalla virtual</string>
+    <string name="display_flags_customize">Personalizar</string>
+    <string name="display_flags_explanation">Opciones que se usan al crear la pantalla virtual de confianza. De forma predeterminada se eligen las recomendadas para esta versión de Android. Los cambios se aplican la próxima vez que se cree una pantalla. Si el sistema rechaza la combinación, se usan las opciones automáticas; consulta el Registro para ver los detalles.</string>
+    <string name="flag_public_desc">Las apps pueden abrir ventanas en la pantalla y el sistema puede duplicar en ella otras pantallas. Si se desactiva, la pantalla es privada.</string>
+    <string name="flag_presentation_desc">Registra la pantalla como pantalla de presentación. Las apps pueden enviar contenido a ella automáticamente como segunda pantalla.</string>
+    <string name="flag_secure_desc">Marca la pantalla como segura. Para crearla se necesita el permiso CAPTURE_SECURE_VIDEO_OUTPUT, reservado a componentes del sistema.</string>
+    <string name="flag_insecure_keyguard_desc">Permite mostrar contenido con la pantalla de bloqueo visible, si no tiene clave. Solo para pantallas privadas; no se puede combinar con PUBLIC.</string>
+    <string name="flag_supports_touch_desc">La pantalla se puede asociar a un panel táctil que tenga su mismo identificador.</string>
+    <string name="flag_destroy_content_desc">Elimina el contenido cuando se quita la pantalla. Sin esta opción, las pantallas públicas pasan su contenido a la pantalla principal.</string>
+    <string name="flag_system_decorations_desc">Muestra siempre los elementos del sistema: inicio, barra de navegación y fondo de pantalla. No funciona sin TRUSTED.</string>
+    <string name="flag_trusted_desc">Confía en la pantalla para mostrar elementos del sistema y recibir acciones sin que el usuario la toque.</string>
+    <string name="flag_own_display_group_desc">Coloca la pantalla en un grupo nuevo en lugar del grupo predeterminado.</string>
+    <string name="flag_always_unlocked_desc">Mantiene la pantalla desbloqueada, sin pantalla de bloqueo. Solo es válido para pantallas fuera del grupo predeterminado.</string>
+    <string name="flag_touch_feedback_disabled_desc">No reproduce sonidos ni vibra al tocar la pantalla.</string>
+    <string name="flag_own_focus_desc">Mantiene su propio foco y modo táctil. La pantalla debe ser de confianza para tener su propio foco.</string>
+    <string name="flag_device_display_group_desc">Coloca la pantalla en el grupo de su dispositivo virtual en lugar del grupo predeterminado.</string>
+    <string name="flag_steal_top_focus_disabled_desc">Evita que la pantalla le quite el foco principal a otra. No tiene efecto sin OWN_FOCUS.</string>
+    <string name="mirror_only">Solo duplicar</string>
+    <string name="mirror_only_desc">Muestra siempre en la pantalla externa lo mismo que en este dispositivo. No se podrán abrir apps por separado en la otra pantalla.</string>
+    <string name="cast_placeholder_message">Elige una app para transmitir con \"Administrar esta pantalla\" o usa el modo \"Solo duplicar\".</string>
+    <string name="rotate_with_content">Girar con el contenido</string>
+    <string name="rotate_with_content_desc">Gira la imagen de la pantalla externa según el contenido que se muestra.</string>
+    <string name="crop_black_borders">Llenar la imagen para quitar los bordes negros</string>
+    <string name="crop_black_borders_desc">Acerca la imagen automáticamente para recortar los bordes negros que detecte.</string>
+    <string name="input_to_external_display">Enviar los controles a la pantalla externa</string>
+    <string name="input_to_external_display_desc">Envía el teclado, el mouse, el toque y el control remotos a la pantalla externa en lugar de a la de este dispositivo.</string>
+    <string name="auto_match_aspect_ratio">Igualar la proporción de la pantalla externa</string>
+    <string name="auto_match_aspect_ratio_desc">Al duplicar, ajusta la pantalla de este dispositivo a la proporción de la pantalla externa.</string>
+    <string name="prevent_auto_lock">Evitar el bloqueo automático</string>
+    <string name="prevent_auto_lock_desc">Cambia el tiempo de espera de la pantalla en los ajustes del sistema.</string>
+    <string name="use_global_audio_capture">Capturar todo el audio</string>
+    <string name="use_global_audio_capture_desc">Captura todo el audio del dispositivo mediante REMOTE_SUBMIX, incluso el de apps que no permiten la captura normal.</string>
+    <string name="auto_connect_sunshine">Conectar Moonlight automáticamente (beta)</string>
+    <string name="auto_connect_sunshine_desc">Envía una solicitud de conexión al dispositivo con Moonlight. Requiere una versión modificada de Moonlight con inicio automático. No funciona con la versión normal.</string>
+    <string name="show_sunshine_cursor">Mostrar el cursor</string>
+    <string name="show_sunshine_cursor_desc">Muestra un cursor en la pantalla de este dispositivo cuando se usa el mouse desde Moonlight.</string>
+    <string name="sunshine_h265">Usar H.265 (HEVC)</string>
+    <string name="sunshine_h265_desc">Transmite en H.265 si este dispositivo es compatible. Desactívalo para usar siempre H.264.</string>
+    <string name="sunshine_device_name">Nombre del dispositivo</string>
+    <string name="section_airplay_controls">Controles</string>
+    <string name="section_airplay">Ajustes de AirPlay</string>
+    <string name="airplay1_mode">Compatibilidad con receptores antiguos de otras marcas</string>
+    <string name="airplay1_mode_desc">Actívalo solo con receptores antiguos, como Anker Nebula Cast (AirPin), que no son compatibles con el AirPlay actual.</string>
+    <string name="about_airplay_notice">Esta app no está afiliada a Apple.</string>
+    <string name="airplay_discover">Buscar receptores AirPlay</string>
+    <string name="airplay_no_devices">No hay un receptor AirPlay conectado</string>
+    <string name="airplay_no_devices_detail">Busca receptores en tu red</string>
+    <string name="airplay_connecting">Conectando con AirPlay</string>
+    <string name="airplay_connecting_detail">Buscando receptores en tu red</string>
+    <string name="airplay_connected">AirPlay conectado</string>
+    <string name="airplay_connected_detail">Duplicando en el receptor</string>
+    <string name="airplay_devices_found">Dispositivos encontrados: %d</string>
+    <string name="airplay_devices_found_detail">Elige un dispositivo y toca Conectar</string>
+    <string name="airplay_connect_title">Escribe el PIN de %s</string>
+    <string name="airplay_pin_hint">Código PIN</string>
+    <string name="airplay_manual_ip">Escribir la IP</string>
+    <string name="airplay_manual_ip_hint">Dirección IP (por ejemplo, 192.168.1.100)</string>
+    <string name="airplay_manual_ip_missing">Escribe una dirección IP</string>
+    <string name="airplay_manual_port_hint">Puerto (predeterminado: 7000)</string>
+    <string name="change_displaylink_output_settings">Cambiar la salida de DisplayLink</string>
+    <string name="displaylink_resolution_title">Salida de DisplayLink</string>
+    <string name="displaylink_output_format">Salida actual de DisplayLink: %1$dx%2$d a %3$d Hz</string>
+    <string name="change_airplay_output_settings">Cambiar la salida de AirPlay</string>
+    <string name="airplay_resolution_title">Salida de AirPlay</string>
+    <string name="airplay_output_format">Salida actual de AirPlay: %1$dx%2$d a %3$d Hz</string>
+    <string name="airplay_resolution_explanation">Es el formato que se propone al receptor AirPlay al conectar. El receptor puede acordar una resolución distinta.</string>
+    <string name="quick_presets">Personalizada</string>
+    <string name="manual_input">Escribir a mano</string>
+    <string name="manual_input_client_title">Agregar un dispositivo a mano</string>
+
+    <!-- Estado de la app -->
+    <string name="mirror_app_name">Mirror</string>
+    <string name="projection_service_running">Captura de pantalla activa</string>
+    <string name="projection_channel_name">Captura de pantalla</string>
+
+    <!-- PIN de Sunshine -->
+    <string name="enter_pin_title">Escribe el PIN de 4 dígitos</string>
+    <string name="enter_pin_hint">Código PIN</string>
+    <string name="enter_pin_error">Escribe un PIN de 4 dígitos</string>
+    <string name="encoder_error_title">No se pudo configurar el codificador de video</string>
+
+    <!-- Registros -->
+    <string name="cannot_start_user_service">No se pudo iniciar el servicio para obtener los registros</string>
+    <string name="no_logs_to_export">No hay registros para exportar</string>
+    <string name="share_log_file">Compartir el archivo de registro</string>
+    <string name="log_export_failed">No se pudieron exportar los registros</string>
+
+    <!-- DisplayLink Presenter -->
+    <string name="get_displaylink_presenter">Obtener DisplayLink Presenter</string>
+    <string name="import_displaylink_presenter">Importar desde DisplayLink Presenter</string>
+    <string name="import_displaylink_libs_prompt">Instala DisplayLink Presenter desde Google Play e importa sus bibliotecas para usar pantallas USB con dispositivos USB 2.</string>
+    <string name="import_success">Las bibliotecas se importaron correctamente</string>
+    <string name="import_failed">No se pudo importar: %s</string>
+    <string name="presenter_not_installed">DisplayLink Presenter no está instalado</string>
+    <string name="presenter_missing_libs">DisplayLink Presenter no tiene bibliotecas para %s</string>
+    <string name="presenter_missing_firmware">DisplayLink Presenter no tiene archivos de firmware</string>
+    <string name="about_displaylink_legal_notice">Esta app usa controladores disponibles públicamente para funcionar con dispositivos DisplayLink\u00ae. Al usar las funciones de DisplayLink\u00ae, debes cumplir los términos de licencia de Synaptics. Esta app no está afiliada a Synaptics.</string>
+
+</resources>
