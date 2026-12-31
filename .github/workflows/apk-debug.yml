@@ -105,12 +105,21 @@ jobs:
           BIN="$ANDROID_HOME/cmdline-tools/latest/bin"
           IMG="system-images;android-${{ matrix.api }};google_apis;x86_64"
           yes | "$BIN/sdkmanager" --install emulator platform-tools "$IMG" > /dev/null
+          # avdmanager y emulator no usan la misma carpeta por defecto en GitHub
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$BIN/avdmanager" create avd -n prueba -k "$IMG" -d pixel_5
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           nohup "$ANDROID_HOME/emulator/emulator" -avd prueba -no-window -no-audio -no-boot-anim \
             -no-snapshot -gpu swiftshader_indirect -change-locale es-MX > emulador.log 2>&1 &
-          timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell \
-            'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done; getprop persist.sys.locale'
+          ADB="$ANDROID_HOME/platform-tools/adb"
+          for i in $(seq 1 100); do
+            kill -0 $! 2>/dev/null || { echo "El emulador se cerró:"; cat emulador.log; exit 1; }
+            [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break
+            sleep 3
+          done
+          [ "$i" -lt 100 ] || { echo "El emulador no encendió en 5 minutos"; tail -20 emulador.log; exit 1; }
+          "$ADB" shell getprop persist.sys.locale
 
       - name: Probar la app
         run: |
