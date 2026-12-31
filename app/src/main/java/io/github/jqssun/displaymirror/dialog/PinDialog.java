@@ -6,6 +6,7 @@ import android.text.InputType;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import androidx.appcompat.app.AlertDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -36,22 +37,27 @@ public class PinDialog {
     input.setInputType(InputType.TYPE_CLASS_NUMBER);
     input.setText(pinCandidate);
     input.setFilters(new InputFilter[] {new InputFilter.LengthFilter(4)});
-    TvFocus.attach(
+    AlertDialog dialog =
         new MaterialAlertDialogBuilder(context)
             .setTitle(R.string.enter_pin_title)
             .setView(_pad(context, inputLayout))
-            .setPositiveButton(
-                R.string.ok,
-                (dialog, which) -> {
-                  String pin = input.getText().toString();
-                  if (pin.length() == 4) {
-                    onSubmit.accept(pin);
-                  } else {
-                    inputLayout.setError(context.getString(R.string.enter_pin_error));
-                  }
-                })
-            .setNegativeButton(R.string.cancel, (dialog, which) -> dialog.cancel())
-            .show());
+            .setPositiveButton(R.string.ok, null)
+            .setNegativeButton(R.string.cancel, (d, which) -> d.cancel())
+            .show();
+    // set after show() so a short PIN keeps the dialog open
+    dialog
+        .getButton(AlertDialog.BUTTON_POSITIVE)
+        .setOnClickListener(
+            v -> {
+              String pin = input.getText().toString();
+              if (pin.length() == 4) {
+                dialog.dismiss();
+                onSubmit.accept(pin);
+              } else {
+                inputLayout.setError(context.getString(R.string.enter_pin_error));
+              }
+            });
+    TvFocus.attach(dialog);
   }
 
   private static TextInputLayout _pinInput(Context context, int hintRes) {
