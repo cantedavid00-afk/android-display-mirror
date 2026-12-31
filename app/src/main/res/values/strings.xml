@@ -1,7 +1,6 @@
 <resources>
     <!-- Tabs -->
     <string name="overview">Overview</string>
-    <string name="tab_sunshine">Sunshine (Moonlight)</string>
     <string name="tab_logs">Logs</string>
     <string name="export">Export</string>
     <string name="clear">Clear</string>
@@ -63,7 +62,6 @@
 
     <!-- activity_about -->
     <string name="version_format">Version: %1$s (Android %2$s)</string>
-    <string name="version_unknown">Version: Unknown</string>
     <string name="export_log_needs_shizuku">Exporting log files requires Shizuku permission</string>
     <string name="website_label">Based on Mirror (GPL-3.0): github.com/jqssun/android-display-mirror</string>
 

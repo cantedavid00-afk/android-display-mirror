@@ -2,7 +2,6 @@
 <resources>
     <!-- Pestañas -->
     <string name="overview">Inicio</string>
-    <string name="tab_sunshine">Sunshine (Moonlight)</string>
     <string name="tab_logs">Registro</string>
     <string name="export">Exportar</string>
     <string name="clear">Borrar</string>
@@ -64,7 +63,6 @@
 
     <!-- Acerca de -->
     <string name="version_format">Versión: %1$s (Android %2$s)</string>
-    <string name="version_unknown">Versión: desconocida</string>
     <string name="export_log_needs_shizuku">Para exportar los registros se necesita el permiso de Shizuku</string>
     <string name="website_label">Basada en Mirror (GPL-3.0): github.com/jqssun/android-display-mirror</string>
 
