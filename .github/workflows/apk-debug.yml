@@ -1,0 +1,59 @@
+name: APK debug (sin secretos)
+
+on:
+  push:
+    branches:
+      - es-simple
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-debug-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: "zulu"
+          java-version: "21"
+          cache: "gradle"
+
+      - name: Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.25.10"
+          cache: false
+
+      - name: Compilar
+        run: bash scripts/02_compilar.sh
+
+      - name: Guardar APK y SHA-256
+        uses: actions/upload-artifact@v7
+        with:
+          name: mirror-debug-${{ github.sha }}
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            logs/app-debug.apk.sha256
+          if-no-files-found: error
+
+      - name: Guardar registros
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-${{ github.sha }}
+          path: logs/*.log
+          if-no-files-found: warn
