@@ -1,6 +1,21 @@
 # Cambios de Espejo
 
-Espejo es una versión modificada de [Mirror](https://github.com/jqssun/android-display-mirror) de jqssun, basada en la versión 0.0.36 (commit `9341986`). Conserva la licencia GPL-3.0 y los créditos originales. Código: <https://github.com/cantedavid00-afk/android-display-mirror>, rama `es-simple`.
+Espejo es una versión modificada de [Mirror](https://github.com/jqssun/android-display-mirror) de jqssun, basada en la versión 0.0.36 (commit `9341986`). Conserva la licencia GPL-3.0 y los créditos originales. Código: <https://github.com/cantedavid00-afk/android-display-mirror>, rama `app-unica`. Desde la versión es2 incluye [Moonlight para Android](https://github.com/moonlight-stream/moonlight-android), también GPL-3.0.
+
+## 0.0.36-es2 (en pruebas)
+
+**Una sola app para los dos equipos**
+- Botón "Ver otro celular": Moonlight 12.2 (commit `ac38957`) incluido como submódulo, sin cambios en su código.
+- Funciona en su propio proceso, separado del servidor. Las dos bibliotecas nativas comparten nombres internos y no deben cargarse juntas.
+- El perfil elegido en la tablet ajusta resolución, FPS, bitrate y ritmo de cuadros.
+- Textos de Moonlight adaptados al español de México y a usar un celular como origen.
+- No tiene ícono aparte ni se declara como juego ante Android, para no cambiar cómo trata el celular a la transmisión.
+
+**Correcciones**
+- Si otra app ocupa los puertos del servidor, Espejo espera 5 segundos y avisa. La original se queda en "esperando" sin que nadie pueda conectarse (visto en un S10e).
+
+**Dependencias**
+- JmDNS pasa de 3.6.3 a 3.6.5, la que usa Moonlight.
 
 ## 0.0.36-es1 (31 de diciembre de 2026)
 

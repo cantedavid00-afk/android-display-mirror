@@ -15,7 +15,7 @@ Repite cada prueba en el S10e y en el S22+. Todas están **PENDIENTES** hasta qu
 | 1 | Instalación limpia | Instalar y abrir | Pantalla principal en español, perfil Juegos | | PENDIENTE | PENDIENTE |
 | 2 | Actualización | Instalar encima otro APK con la misma firma | Conserva ajustes y emparejamiento | | PENDIENTE | PENDIENTE |
 | 3 | Permisos aceptados | Aceptar micrófono y captura | "Esperando conexión" | | PENDIENTE | PENDIENTE |
-| 4 | Permisos rechazados | Rechazar micrófono; luego rechazar la captura | Aviso de micrófono; se puede volver a tocar Iniciar | | PENDIENTE | PENDIENTE |
+| 4 | Permisos rechazados | Rechazar micrófono; luego rechazar la captura | Aviso de micrófono; se puede volver a tocar Transmitir este celular | | PENDIENTE | PENDIENTE |
 | 5 | PIN correcto | Escribir el PIN de Moonlight | Queda emparejada | | PENDIENTE | PENDIENTE |
 | 6 | PIN incorrecto | Escribir 3 dígitos; luego 4 equivocados | Muestra el error; Moonlight rechaza y permite reintentar | | PENDIENTE | PENDIENTE |
 | 7 | Video y audio, 10 min | Reproducir un video en 1080p60 | Sin cortes, audio sincronizado | | PENDIENTE | PENDIENTE |
@@ -29,6 +29,15 @@ Repite cada prueba en el S10e y en el S22+. Todas están **PENDIENTES** hasta qu
 | 15 | Iniciar y detener 30 veces | Repetir y medir la memoria | No crece. La app se reinicia al detener | | PENDIENTE | PENDIENTE |
 | 16 | Perfiles | Conectar con cada uno | Películas quita bordes; los otros no | | PENDIENTE | PENDIENTE |
 | 17 | Convivencia | Tener instaladas Mirror y Espejo | Ambas abren; solo una transmite a la vez | | PENDIENTE | PENDIENTE |
+
+### App única (rama `app-unica`)
+
+| # | Prueba | Pasos | Esperado | Real | S10e y Tab A9+ |
+|---|---|---|---|---|---|
+| 18 | Mismo APK en los dos | Instalar y conectar con "Ver otro celular" | Encuentra el celular, empareja y se ve | | PENDIENTE |
+| 19 | Perfil en la tablet | Elegir Películas y conectar | Las estadísticas muestran 1080p | | PENDIENTE |
+| 20 | Contra Moonlight oficial | Medir 720p60 y 1080p60 con cada cliente | Misma latencia y FPS | | PENDIENTE |
+| 21 | Toque y control en la tablet | Tocar la imagen y usar un control | Igual que en Moonlight oficial | | PENDIENTE |
 
 ## Comparación con la línea base
 

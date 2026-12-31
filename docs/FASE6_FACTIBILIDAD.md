@@ -1,5 +1,7 @@
 # Fase 6: ¿una sola APK con host y cliente?
 
+> **Actualización del 31 de diciembre de 2026:** se aprobó la opción C y está en la rama `app-unica`. Se compila con NDK 27 y AGP 9.4.1, sin cambiar las versiones del host. Falta probarla en los equipos.
+
 Solo es un estudio: no se programó nada. Versiones comparadas: Mirror 0.0.36 (`9341986`) y moonlight-android 12.2 (`ac38957`).
 
 ## Conclusión
