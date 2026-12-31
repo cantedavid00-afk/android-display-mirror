@@ -1,4 +1,4 @@
-name: APK debug (sin secretos)
+name: APK (sin secretos)
 
 on:
   push:
@@ -40,15 +40,16 @@ jobs:
           cache: false
 
       - name: Compilar
-        run: bash scripts/02_compilar.sh
+        run: bash scripts/02_compilar.sh --con-release
 
       - name: Guardar APK y SHA-256
         uses: actions/upload-artifact@v7
         with:
-          name: mirror-debug-${{ github.sha }}
+          name: espejo-${{ github.sha }}
           path: |
             app/build/outputs/apk/debug/app-debug.apk
-            logs/app-debug.apk.sha256
+            app/build/outputs/apk/release/app-release-unsigned.apk
+            logs/*.sha256
           if-no-files-found: error
 
       - name: Guardar registros
@@ -79,19 +80,22 @@ jobs:
       - run: bash scripts/06_probar_todo.sh --sin-apk
 
   emulador:
-    name: Emulador API ${{ matrix.api }}
+    name: Android ${{ matrix.android }} (${{ matrix.variante }})
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        api: [31, 36] # Android 12 y 16
+        include:
+          - { android: 12, api: 31, variante: release }
+          - { android: 16, api: 36, variante: release }
+          - { android: 16, api: 36, variante: debug }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: mirror-debug-${{ github.sha }}
+          name: espejo-${{ github.sha }}
           path: apk
 
       - name: Encender el emulador
@@ -110,14 +114,22 @@ jobs:
 
       - name: Probar la app
         run: |
-          APK="$(find apk -name '*.apk' | head -n 1)"
+          APK="$(find apk -name 'app-${{ matrix.variante }}*.apk')"
+          if [ "${{ matrix.variante }}" = release ]; then
+            # llave desechable: solo sirve para instalar en este emulador
+            FIRMADOR="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
+            keytool -genkeypair -keystore prueba.jks -storepass desechable -alias prueba \
+              -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Prueba"
+            "$FIRMADOR" sign --ks prueba.jks --ks-pass pass:desechable --out release.apk "$APK"
+            APK=release.apk
+          fi
           timeout 900 bash scripts/07_probar_emulador.sh "$APK" capturas
 
       - name: Guardar capturas
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: emulador-api${{ matrix.api }}-${{ github.sha }}
+          name: emulador-${{ matrix.android }}-${{ matrix.variante }}-${{ github.sha }}
           path: |
             capturas
             emulador.log
