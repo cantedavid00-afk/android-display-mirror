@@ -5,6 +5,10 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import com.limelight.preferences.StreamPreset;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 import org.junit.Test;
@@ -52,5 +56,27 @@ public class ProfileTest {
       assertEquals(
           profile == Profile.MOVIES, profile.hostSettings().get(Pref.KEY_CROP_BLACK_BORDERS));
     }
+  }
+
+  // Moonlight silently falls back to other values when it doesn't know one
+  @Test
+  public void streamPresetsUseValuesThatMoonlightOffers() throws Exception {
+    String arrays =
+        new String(
+            Files.readAllBytes(
+                Paths.get("../cliente/moonlight/app/src/main/res/values/arrays.xml")),
+            StandardCharsets.UTF_8);
+    for (Profile profile : Profile.values()) {
+      StreamPreset preset = profile.streamPreset();
+      assertTrue(preset.name, _hasItem(arrays, "resolution_values", preset.resolution));
+      assertTrue(preset.name, _hasItem(arrays, "fps_values", String.valueOf(preset.fps)));
+      assertTrue(preset.name, _hasItem(arrays, "video_frame_pacing_values", preset.framePacing));
+    }
+  }
+
+  private static boolean _hasItem(String xml, String array, String value) {
+    int start = xml.indexOf("name=\"" + array + "\"");
+    int end = xml.indexOf("</string-array>", start);
+    return start >= 0 && xml.substring(start, end).contains("<item>" + value + "</item>");
   }
 }

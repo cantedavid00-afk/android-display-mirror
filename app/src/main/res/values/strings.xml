@@ -23,14 +23,16 @@
     <string name="section_sunshine">Sunshine Settings</string>
     <string name="section_displaylink_libraries">DisplayLink Libraries</string>
 
-    <string name="start">Start</string>
+    <string name="start">Share this phone</string>
     <string name="stop">Stop</string>
+    <string name="watch">Watch another phone</string>
+    <string name="tablet_settings_desc">Choose the profile on the device you will watch from, for example the tablet. It applies when you tap Watch another phone.</string>
     <!-- Sunshine status -->
-    <string name="sunshine_status_idle">Sunshine not running</string>
-    <string name="sunshine_status_idle_detail">Tap Start to begin streaming</string>
+    <string name="sunshine_status_idle">What do you want to do?</string>
+    <string name="sunshine_status_idle_detail">Share the screen of this phone or watch another one</string>
     <string name="sunshine_status_waiting">Waiting for connection</string>
-    <string name="sunshine_status_casting">Sunshine active</string>
-    <string name="sunshine_status_casting_detail">Streaming to connected client</string>
+    <string name="sunshine_status_casting">Sharing</string>
+    <string name="sunshine_status_casting_detail">The other device can see the screen of this phone</string>
 
     <!-- Display interaction -->
     <string name="touchscreen_control">Touchscreen</string>
@@ -200,22 +202,22 @@
     <string name="profile_movies">Movies</string>
     <string name="profile_games">Games</string>
     <string name="profile_saver">Saver</string>
-    <string name="profile_movies_desc">On this phone: mirrors the screen and zooms in to remove black borders. Applies to the next connection.</string>
-    <string name="profile_games_desc">On this phone: mirrors the screen without extra adjustments. Applies to the next connection.</string>
-    <string name="profile_saver_desc">On this phone it works like Games. The savings come from choosing a lower quality on the tablet.</string>
+    <string name="profile_movies_desc">When sharing, zooms in to remove black borders. Applies to the next connection.</string>
+    <string name="profile_games_desc">When sharing, mirrors the screen with no extra processing. Applies to the next connection.</string>
+    <string name="profile_saver_desc">When sharing it works like Games. It saves by watching with lower quality on the other device.</string>
     <string name="profile_custom_desc">Custom: you changed settings in Advanced. Tap a profile to use its values.</string>
-    <string name="tablet_settings_title">Choose this in Moonlight, on the tablet</string>
+    <string name="tablet_settings_title">Quality when watching another phone</string>
     <string name="profile_movies_tablet">Resolution: 1080p\nFrame rate: 60 FPS\nBitrate: 20 Mbps\nFrame pacing: Balanced</string>
     <string name="profile_games_tablet">Resolution: 720p\nFrame rate: 60 FPS\nBitrate: 10 Mbps\nFrame pacing: Prefer lowest latency</string>
     <string name="profile_saver_tablet">Resolution: 720p\nFrame rate: 60 FPS\nBitrate: 5 Mbps\nFrame pacing: Balanced</string>
-    <string name="status_waiting_detail">On the tablet, open Moonlight and choose “%s”. If it is not listed, add the IP address.</string>
+    <string name="status_waiting_detail">On the tablet, open Espejo, tap Watch another phone and choose “%s”. If it is not listed, add the IP address.</string>
     <string name="status_ip">IP address: %s</string>
     <string name="status_no_network">No network: turn on the hotspot or connect to Wi-Fi</string>
     <string name="status_ports_busy">Could not start</string>
-    <string name="status_ports_busy_detail">Another app is using a connection Sunshine needs. Tap Stop and then Start. If it keeps happening, restart this device.</string>
+    <string name="status_ports_busy_detail">Another app is using a connection needed to share the screen. Tap Stop and share again. If it keeps happening, restart this phone.</string>
     <string name="status_capture_stopped">Capture stopped</string>
-    <string name="status_capture_stopped_detail">Android can end it when the screen is locked. Tap Stop and then Start.</string>
-    <string name="microphone_missing">Microphone permission is missing. Without it, the tablet may not receive video or audio.</string>
+    <string name="status_capture_stopped_detail">Android can end it when the screen is locked. Tap Stop and share again.</string>
+    <string name="microphone_missing">The microphone permission is missing. It is only used to share this phone: without it, the other device may get no video or audio.</string>
     <string name="open_permissions">Open settings</string>
     <string name="shizuku_note">Shizuku is optional. Settings marked “Requires Shizuku” stay off until you authorize it.</string>
     <string name="section_sunshine_desc">Device name, H.265 video, cursor and remote control</string>

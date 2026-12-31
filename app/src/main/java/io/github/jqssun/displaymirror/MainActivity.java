@@ -23,6 +23,7 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.limelight.ClientLauncherActivity;
 import com.topjohnwu.superuser.Shell;
 import io.github.jqssun.displaymirror.airplay.AirPlayService;
 import io.github.jqssun.displaymirror.displaylink.MirrorDisplaylinkMonitor;
@@ -292,6 +293,15 @@ public class MainActivity extends AppCompatActivity {
 
   public void startSunshine() {
     withLocalNetwork(this::_startSunshine);
+  }
+
+  public void openClient() {
+    Profile profile = Pref.getProfile();
+    withLocalNetwork(
+        () ->
+            startActivity(
+                ClientLauncherActivity.createIntent(
+                    this, profile == null ? null : profile.streamPreset())));
   }
 
   private void _startSunshine() {

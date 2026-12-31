@@ -22,7 +22,7 @@ import io.github.jqssun.displaymirror.sunshine.SunshineHost;
 import io.github.jqssun.displaymirror.sunshine.SunshineState;
 import java.util.Set;
 
-/** Main screen: status, address, start/stop and profiles. */
+/** Main screen: status, address, start/stop, watching another device and profiles. */
 public class OverviewFragment extends Fragment {
   // the quick settings panel can turn the hotspot on without pausing the activity
   private final ViewTreeObserver.OnWindowFocusChangeListener focusListener =
@@ -52,6 +52,8 @@ public class OverviewFragment extends Fragment {
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
     view.findViewById(R.id.start_btn)
         .setOnClickListener(v -> ((MainActivity) requireActivity()).startSunshine());
+    view.findViewById(R.id.watch_btn)
+        .setOnClickListener(v -> ((MainActivity) requireActivity()).openClient());
     view.findViewById(R.id.stop_btn)
         .setOnClickListener(v -> ExitAll.execute(requireActivity(), true));
     view.findViewById(R.id.microphone_btn)
@@ -142,6 +144,7 @@ public class OverviewFragment extends Fragment {
     // stop also recovers from an error because it restarts the app
     boolean canStop = running || error != null;
     view.findViewById(R.id.start_btn).setVisibility(canStop ? View.GONE : View.VISIBLE);
+    view.findViewById(R.id.watch_btn).setVisibility(canStop ? View.GONE : View.VISIBLE);
     view.findViewById(R.id.stop_btn).setVisibility(canStop ? View.VISIBLE : View.GONE);
 
     boolean hasMicrophone =

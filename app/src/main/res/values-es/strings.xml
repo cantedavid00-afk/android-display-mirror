@@ -24,14 +24,16 @@
     <string name="section_sunshine">Ajustes de Sunshine</string>
     <string name="section_displaylink_libraries">Bibliotecas de DisplayLink</string>
 
-    <string name="start">Iniciar</string>
+    <string name="start">Transmitir este celular</string>
     <string name="stop">Detener</string>
+    <string name="watch">Ver otro celular</string>
+    <string name="tablet_settings_desc">Elige el perfil en el equipo donde vas a ver, por ejemplo la tablet. Se aplica al tocar «Ver otro celular».</string>
     <!-- Estado de Sunshine -->
-    <string name="sunshine_status_idle">Sunshine está detenido</string>
-    <string name="sunshine_status_idle_detail">Toca Iniciar para empezar a transmitir</string>
+    <string name="sunshine_status_idle">¿Qué quieres hacer?</string>
+    <string name="sunshine_status_idle_detail">Transmite la pantalla de este celular o mira la de otro</string>
     <string name="sunshine_status_waiting">Esperando conexión</string>
-    <string name="sunshine_status_casting">Sunshine está activo</string>
-    <string name="sunshine_status_casting_detail">Transmitiendo al dispositivo conectado</string>
+    <string name="sunshine_status_casting">Transmitiendo</string>
+    <string name="sunshine_status_casting_detail">El otro equipo ya ve la pantalla de este celular</string>
 
     <!-- Uso de la pantalla -->
     <string name="touchscreen_control">Pantalla táctil</string>
@@ -187,22 +189,22 @@
     <string name="profile_movies">Películas</string>
     <string name="profile_games">Juegos</string>
     <string name="profile_saver">Ahorro</string>
-    <string name="profile_movies_desc">En este celular: duplica la pantalla y acerca la imagen para quitar los bordes negros. Se aplica en la próxima conexión.</string>
-    <string name="profile_games_desc">En este celular: duplica la pantalla sin ajustes adicionales. Se aplica en la próxima conexión.</string>
-    <string name="profile_saver_desc">En este celular funciona igual que Juegos. El ahorro viene de elegir menos calidad en la tablet.</string>
+    <string name="profile_movies_desc">Al transmitir, acerca la imagen para quitar los bordes negros. Se aplica en la próxima conexión.</string>
+    <string name="profile_games_desc">Al transmitir, duplica la pantalla sin ajustes adicionales. Se aplica en la próxima conexión.</string>
+    <string name="profile_saver_desc">Al transmitir funciona igual que Juegos. El ahorro viene de ver con menos calidad en el otro equipo.</string>
     <string name="profile_custom_desc">Personalizado: cambiaste ajustes en Avanzado. Toca un perfil para usar sus valores.</string>
-    <string name="tablet_settings_title">Elige esto en Moonlight, en la tablet</string>
+    <string name="tablet_settings_title">Calidad al ver otro celular</string>
     <string name="profile_movies_tablet">Resolución: 1080p\nTasa de cuadros: 60 FPS\nBitrate: 20 Mbps\nRitmo de cuadros: Equilibrado</string>
     <string name="profile_games_tablet">Resolución: 720p\nTasa de cuadros: 60 FPS\nBitrate: 10 Mbps\nRitmo de cuadros: Preferir la menor latencia posible</string>
     <string name="profile_saver_tablet">Resolución: 720p\nTasa de cuadros: 60 FPS\nBitrate: 5 Mbps\nRitmo de cuadros: Equilibrado</string>
-    <string name="status_waiting_detail">En la tablet, abre Moonlight y elige «%s». Si no aparece, agrega la dirección IP.</string>
+    <string name="status_waiting_detail">En la tablet, abre Espejo, toca «Ver otro celular» y elige «%s». Si no aparece, agrega la dirección IP.</string>
     <string name="status_ip">Dirección IP: %s</string>
     <string name="status_no_network">Sin red: activa el hotspot o conéctate a una red Wi-Fi</string>
     <string name="status_ports_busy">No se pudo iniciar</string>
-    <string name="status_ports_busy_detail">Otra app está usando una conexión que Sunshine necesita. Toca Detener y luego Iniciar. Si se repite, reinicia el celular.</string>
+    <string name="status_ports_busy_detail">Otra app está usando una conexión que se necesita para transmitir. Toca Detener y vuelve a transmitir. Si se repite, reinicia el celular.</string>
     <string name="status_capture_stopped">La captura se detuvo</string>
-    <string name="status_capture_stopped_detail">Android puede cortarla al bloquear la pantalla. Toca Detener y luego Iniciar.</string>
-    <string name="microphone_missing">Falta el permiso de micrófono. Sin él, la tablet puede quedarse sin video ni audio.</string>
+    <string name="status_capture_stopped_detail">Android puede cortarla al bloquear la pantalla. Toca Detener y vuelve a transmitir.</string>
+    <string name="microphone_missing">Falta el permiso de micrófono. Solo se usa para transmitir este celular: sin él, el otro equipo puede quedarse sin video ni audio.</string>
     <string name="open_permissions">Abrir ajustes</string>
     <string name="shizuku_note">Shizuku es opcional. Los ajustes que dicen «Requiere Shizuku» no se pueden usar hasta que lo autorices.</string>
     <string name="section_sunshine_desc">Nombre del dispositivo, video H.265, cursor y control remoto</string>

@@ -1,25 +1,38 @@
 package io.github.jqssun.displaymirror;
 
+import com.limelight.preferences.StreamPreset;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Predicate;
 
 /**
- * Presets for the settings this device controls. Resolution, frame rate and bitrate are requested
- * by Moonlight, so the UI only suggests them.
+ * Presets for both roles. The device that shares its screen uses hostSettings(); resolution, frame
+ * rate and bitrate are requested by the device that watches, with streamPreset().
  */
 public enum Profile {
-  MOVIES(true),
-  GAMES(false),
-  SAVER(false);
+  MOVIES(true, "1920x1080", 20000, "balanced"),
+  GAMES(false, "1280x720", 10000, "latency"),
+  SAVER(false, "1280x720", 5000, "balanced");
 
   // same video path as upstream without Shizuku
   public static final Profile DEFAULT = GAMES;
 
-  private final boolean cropBlackBorders;
+  private static final int FPS = 60;
 
-  Profile(boolean cropBlackBorders) {
+  private final boolean cropBlackBorders;
+  private final String resolution;
+  private final int bitrateKbps;
+  private final String framePacing;
+
+  Profile(boolean cropBlackBorders, String resolution, int bitrateKbps, String framePacing) {
     this.cropBlackBorders = cropBlackBorders;
+    this.resolution = resolution;
+    this.bitrateKbps = bitrateKbps;
+    this.framePacing = framePacing;
+  }
+
+  public StreamPreset streamPreset() {
+    return new StreamPreset(name(), resolution, FPS, bitrateKbps, framePacing);
   }
 
   public Map<String, Boolean> hostSettings() {
