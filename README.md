@@ -1,3 +1,5 @@
+> **Esta es una versión modificada, llamada Espejo.** Tiene la interfaz en español de México y una pantalla principal simple. Consulta el [manual](MANUAL.md) y los [cambios](CAMBIOS.md). Lo que sigue es el README original de Mirror.
+
 # Screen Mirroring Manager for Android
 
 [![Stars](https://img.shields.io/github/stars/jqssun/android-display-mirror?label=stars&logo=GitHub)](https://github.com/jqssun/android-display-mirror/stargazers)
