@@ -138,11 +138,32 @@ for n in 1 2 3; do
   echo "       memoria: $(adb shell dumpsys meminfo "$APP" | awk '/TOTAL PSS:/ {print $3; exit} /^ *TOTAL +[0-9]/ {print $2; exit}') KB"
 done
 tocar "Detener" || true
+revisa "detener (final)" "Toca Iniciar para empezar a transmitir"
+
+# otra app ocupa el puerto 47989 (BB75 en hexadecimal)
+adb shell "nc -l -p 47989" < /dev/null > /dev/null 2>&1 &
+sleep 2
+if adb shell cat /proc/net/tcp /proc/net/tcp6 | grep -q ':BB75 [0:]* 0A'; then
+  tocar "Iniciar" && sleep 3
+  conceder || true
+  revisa "avisa si el puerto está ocupado" "No se pudo iniciar"
+  foto 8_puerto_ocupado
+  adb shell pkill -f "'nc -l -p 47989'" || true
+  tocar "Detener" || true
+  revisa "detener tras el puerto ocupado" "Toca Iniciar para empezar a transmitir"
+  tocar "Iniciar" && sleep 3
+  conceder || true
+  if hay "Esperando conexión" && responde; then bien "inicia al liberarse el puerto"; else mal "no inició al liberarse el puerto"; fi
+  tocar "Detener" || true
+else
+  mal "no pude ocupar el puerto para la prueba"
+fi
 
 adb logcat -d > "$DIR/logcat.txt"
-if grep -A3 'FATAL EXCEPTION' "$DIR/logcat.txt" | grep -q "$APP"; then
+if grep -A3 'FATAL EXCEPTION' "$DIR/logcat.txt" | grep -q "$APP" || grep -qF ">>> $APP" "$DIR/logcat.txt"; then
   mal "la app se cerró por un error"
-  grep -A12 'FATAL EXCEPTION' "$DIR/logcat.txt" | head -40
+  grep -A12 'FATAL EXCEPTION' "$DIR/logcat.txt" | head -40 || true
+  grep -F -A25 ">>> $APP" "$DIR/logcat.txt" | head -60 || true
 else
   bien "sin cierres inesperados"
 fi
