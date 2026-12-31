@@ -109,7 +109,8 @@ public class AirPlayFragment extends Fragment {
         v -> {
           String ip = manualIp.getText() != null ? manualIp.getText().toString().trim() : "";
           if (ip.isEmpty()) {
-            Toast.makeText(requireContext(), "Enter an IP address", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), R.string.airplay_manual_ip_missing, Toast.LENGTH_SHORT)
+                .show();
             return;
           }
           String portStr =
@@ -246,7 +247,7 @@ public class AirPlayFragment extends Fragment {
     deviceSpinner.setVisibility(View.VISIBLE);
     connectBtn.setVisibility(View.VISIBLE);
     statusIcon.setImageResource(R.drawable.ic_check_circle);
-    statusTitle.setText(devices.size() + " device(s) found");
+    statusTitle.setText(getString(R.string.airplay_devices_found, devices.size()));
     statusDetail.setText(R.string.airplay_devices_found_detail);
   }
 

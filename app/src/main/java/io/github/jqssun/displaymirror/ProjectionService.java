@@ -146,7 +146,9 @@ public class ProjectionService extends Service {
   private void createNotificationChannel() {
     NotificationChannel serviceChannel =
         new NotificationChannel(
-            CHANNEL_ID, "Screen Projection", NotificationManager.IMPORTANCE_LOW);
+            CHANNEL_ID,
+            getString(R.string.projection_channel_name),
+            NotificationManager.IMPORTANCE_LOW);
     NotificationManager manager = getSystemService(NotificationManager.class);
     manager.createNotificationChannel(serviceChannel);
   }

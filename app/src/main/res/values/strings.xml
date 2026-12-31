@@ -157,11 +157,13 @@
     <string name="airplay_connecting_detail">Searching for receivers on your network</string>
     <string name="airplay_connected">AirPlay connected</string>
     <string name="airplay_connected_detail">Mirroring to receiver</string>
+    <string name="airplay_devices_found">%d device(s) found</string>
     <string name="airplay_devices_found_detail">Select a device and tap connect</string>
     <string name="airplay_connect_title">Enter PIN for %s</string>
     <string name="airplay_pin_hint">PIN code</string>
     <string name="airplay_manual_ip">Manual IP</string>
     <string name="airplay_manual_ip_hint">IP address (e.g. 192.168.1.100)</string>
+    <string name="airplay_manual_ip_missing">Enter an IP address</string>
     <string name="airplay_manual_port_hint">Port (default 7000)</string>
     <string name="change_displaylink_output_settings">Change DisplayLink Output Settings</string>
     <string name="displaylink_resolution_title">DisplayLink Output Settings</string>
@@ -177,6 +179,7 @@
     <!-- MainActivity status -->
     <string name="mirror_app_name">Mirror</string>
     <string name="projection_service_running">Screen projection active</string>
+    <string name="projection_channel_name">Screen Projection</string>
 
     <!-- SunshineServer PIN dialog -->
     <string name="enter_pin_title">Enter 4-digit PIN code</string>
