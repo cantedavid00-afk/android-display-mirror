@@ -102,7 +102,7 @@ else
   falta "Go $GO_REQ (lo usa build.sh para AirPlay)" "Descarga go$GO_REQ.linux-amd64.tar.gz de https://go.dev/dl/ y sigue https://go.dev/doc/install"
 fi
 
-for par in "curl:curl" "unzip:unzip" "make:make" "perl:perl" "patch:patch" "python3:python3"; do
+for par in "curl:curl" "make:make" "perl:perl" "patch:patch" "python3:python3"; do
   prog="${par%%:*}"
   if existe "$prog"; then ok "$prog"; else falta "$prog" "$(apt_o "${par##*:}")"; fi
 done
