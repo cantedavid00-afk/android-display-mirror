@@ -54,7 +54,7 @@ public class ProjectViaSunshine implements Job {
         return;
       }
       SunshineState.addSession(session);
-      SunshineState.pipeline.addOutput(session, surface, width, height);
+      SunshineState.pipeline.addOutput(session, surface, width, height, _maxFps());
       return;
     }
     if (!_requestMediaProjectionPermission()) {
@@ -71,7 +71,7 @@ public class ProjectViaSunshine implements Job {
               Pref.getCropBlackBorders());
       SunshineState.pipeline = pipeline;
       SunshineState.addSession(session);
-      pipeline.addOutput(session, surface, width, height);
+      pipeline.addOutput(session, surface, width, height, _maxFps());
       pipeline.start(
           (input, w, h) -> {
             if (SunshineState.virtualDisplay == null && State.getMediaProjection() != null) {
@@ -91,6 +91,11 @@ public class ProjectViaSunshine implements Job {
                   "Sunshine", width, height, frameRate, 160, Pref.getRotateWithContent()),
               surface));
     }
+  }
+
+  // the encoder already keeps 60 FPS or more, but turns anything slower into 60
+  private int _maxFps() {
+    return frameRate < 60 ? frameRate : 0;
   }
 
   // true when the job should abort

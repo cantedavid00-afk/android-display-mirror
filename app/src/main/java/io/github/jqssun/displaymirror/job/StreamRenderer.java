@@ -27,6 +27,8 @@ import java.util.Map;
 // framebuffer
 public class StreamRenderer {
   private static final String TAG = "StreamRenderer";
+  // longer than the gap between two frames sent at 30 FPS
+  private static final int SKIPPED_FRAME_DELAY_MS = 50;
 
   public interface DisplayFactory {
     // runs on the render thread once input surfaces exist; returns the display to drive or null
@@ -42,12 +44,15 @@ public class StreamRenderer {
     final Surface surface;
     final int width;
     final int height;
+    final FrameLimiter limiter;
+    boolean skippedFrame;
     EGLSurface egl = EGL14.EGL_NO_SURFACE;
 
-    Output(Surface surface, int width, int height) {
+    Output(Surface surface, int width, int height, int maxFps) {
       this.surface = surface;
       this.width = width;
       this.height = height;
+      this.limiter = new FrameLimiter(maxFps);
     }
   }
 
@@ -91,7 +96,7 @@ public class StreamRenderer {
 
   public StreamRenderer(VirtualDisplayArgs args, boolean rotate, boolean crop, Surface output) {
     this(args, rotate, crop);
-    addOutput(0, output, args.width, args.height);
+    addOutput(0, output, args.width, args.height, 0);
   }
 
   public StreamRenderer(
@@ -136,8 +141,9 @@ public class StreamRenderer {
     }
   }
 
-  public void addOutput(long id, Surface surface, int width, int height) {
-    Output output = new Output(surface, width, height);
+  /** @param maxFps 0 sends every frame */
+  public void addOutput(long id, Surface surface, int width, int height, int maxFps) {
+    Output output = new Output(surface, width, height, maxFps);
     if (handler == null) {
       outputs.put(id, output);
       return;
@@ -438,6 +444,7 @@ public class StreamRenderer {
   private class Renderer implements SurfaceTexture.OnFrameAvailableListener {
     final ExternalTextureRenderer texRenderer;
     private final float[] matrix;
+    private final Runnable drawSkipped = this::_drawSkipped;
 
     Renderer(int textureId, float[] matrix) {
       this.texRenderer = new ExternalTextureRenderer(textureId, sink != null);
@@ -454,16 +461,24 @@ public class StreamRenderer {
           sink.postFrame();
           return;
         }
+        handler.removeCallbacks(drawSkipped);
+        long timeNs = surfaceTexture.getTimestamp();
         boolean rendered = false;
+        boolean skipped = false;
         for (Output output : outputs.values()) {
           if (output.egl == EGL14.EGL_NO_SURFACE) {
             continue;
           }
-          EGL14.eglMakeCurrent(eglDisplay, output.egl, output.egl, eglContext);
-          _applyOutputViewport(output);
-          texRenderer.renderFrame(mvpMatrix);
-          EGL14.eglSwapBuffers(eglDisplay, output.egl);
+          output.skippedFrame = !output.limiter.accept(timeNs);
+          if (output.skippedFrame) {
+            skipped = true;
+            continue;
+          }
+          _drawTo(output, mvpMatrix);
           rendered = true;
+        }
+        if (skipped) {
+          handler.postDelayed(drawSkipped, SKIPPED_FRAME_DELAY_MS);
         }
         if (matrix == null && crop && rendered) {
           // bar detection needs stream-size viewport
@@ -472,6 +487,26 @@ public class StreamRenderer {
         }
       } catch (Exception e) {
         Log.e(TAG, "failed to handle frame", e);
+      }
+    }
+
+    private void _drawTo(Output output, float[] mvpMatrix) {
+      EGL14.eglMakeCurrent(eglDisplay, output.egl, output.egl, eglContext);
+      _applyOutputViewport(output);
+      texRenderer.renderFrame(mvpMatrix);
+      EGL14.eglSwapBuffers(eglDisplay, output.egl);
+    }
+
+    // nothing newer came: without this, a screen that stops moving would stay one frame behind
+    private void _drawSkipped() {
+      if (stopped || eglDisplay == EGL14.EGL_NO_DISPLAY) {
+        return;
+      }
+      for (Output output : outputs.values()) {
+        if (output.skippedFrame && output.egl != EGL14.EGL_NO_SURFACE) {
+          output.skippedFrame = false;
+          _drawTo(output, matrix != null ? matrix : scaler.landscapeMvpMatrix);
+        }
       }
     }
   }

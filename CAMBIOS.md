@@ -21,6 +21,7 @@ Espejo es una versión modificada de [Mirror](https://github.com/jqssun/android-
 - Al conectarse la tablet, Espejo ya no se abre encima del juego o la película del celular.
 - En horizontal, la barra de navegación ya no tapa la pantalla principal.
 - Las últimas opciones de Inicio y Avanzado ya no quedan tapadas por la barra de abajo.
+- Si la tablet pide 30 FPS, el celular envía 30. Antes enviaba 60, porque el codificador heredado no baja de ahí (visto en un S22+).
 - Al transmitir, el celular muestra la calidad real (por ejemplo, 1920x1080 a 60 FPS) y recuerda que se elige en el equipo donde ves. La tablet la muestra al tocar "Ver otro celular".
 
 **Dependencias**
