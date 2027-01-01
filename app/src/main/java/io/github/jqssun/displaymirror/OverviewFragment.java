@@ -82,6 +82,7 @@ public class OverviewFragment extends Fragment {
             Pref.applyProfile(profile);
             if (SunshineHost.isRunning()) {
               SunshineHost.updateHevcMode();
+              SunshineHost.updateWifiAwake(requireContext());
             }
             _updateProfileText(view, profile);
           }

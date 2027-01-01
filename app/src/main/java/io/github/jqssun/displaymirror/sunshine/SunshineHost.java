@@ -7,6 +7,7 @@ import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.util.Log;
 import io.github.jqssun.displaymirror.Pref;
+import io.github.jqssun.displaymirror.Profile;
 import io.github.jqssun.displaymirror.State;
 import java.io.Closeable;
 import java.io.File;
@@ -57,6 +58,7 @@ public class SunshineHost {
     SunshineServer.setSunshineName(name);
     Context appContext = context.getApplicationContext();
     updateHevcMode();
+    updateWifiAwake(appContext);
 
     new Thread(
             () -> {
@@ -158,6 +160,11 @@ public class SunshineHost {
       Log.e(TAG, "Failed to get network interface IP addresses", e);
     }
     return ips;
+  }
+
+  /** Games trades battery for a faster answer */
+  public static void updateWifiAwake(Context context) {
+    WifiAwake.set(context, Pref.getProfile() == Profile.GAMES);
   }
 
   // applies immediately, clients pick the codec on their next connection

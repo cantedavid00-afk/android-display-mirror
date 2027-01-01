@@ -192,6 +192,7 @@ public class SettingsFragment extends Fragment {
                   _bindSwitches(view);
                   if (SunshineHost.isRunning()) {
                     SunshineHost.updateHevcMode();
+                    SunshineHost.updateWifiAwake(requireContext());
                     SunshineMouse.setShowCursor(Pref.getSunshineShowCursor());
                   }
                   Toast.makeText(
