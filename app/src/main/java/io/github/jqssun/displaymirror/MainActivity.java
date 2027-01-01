@@ -220,12 +220,19 @@ public class MainActivity extends AppCompatActivity {
     bottomNav = findViewById(R.id.bottom_nav);
     View navHost = findViewById(R.id.nav_host_fragment);
     bottomNav.addOnLayoutChangeListener(
-        (v, l, t, r, b, ol, ot, orr, ob) ->
-            navHost.setPadding(
-                navHost.getPaddingLeft(),
-                navHost.getPaddingTop(),
-                navHost.getPaddingRight(),
-                b - t));
+        (v, l, t, r, b, ol, ot, orr, ob) -> {
+          int height = b - t;
+          if (navHost.getPaddingBottom() != height) {
+            // padding set in the middle of a layout pass is ignored until the next one
+            navHost.post(
+                () ->
+                    navHost.setPadding(
+                        navHost.getPaddingLeft(),
+                        navHost.getPaddingTop(),
+                        navHost.getPaddingRight(),
+                        height));
+          }
+        });
     MaterialToolbar toolbar = findViewById(R.id.toolbar);
     setSupportActionBar(toolbar);
     AppBarConfiguration appBarConfig =

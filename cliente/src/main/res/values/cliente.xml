@@ -5,4 +5,5 @@
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
     </style>
+    <string name="requested_quality">Quality: %1$s, %2$s FPS, %3$d Mbps</string>
 </resources>

@@ -11,6 +11,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -90,7 +91,23 @@ public class OverviewFragment extends Fragment {
     _setUpGamesQuality(view);
   }
 
+  // three columns on a tablet in landscape, so every option is visible without scrolling
+  private static void _arrangeGamesQuality(LinearLayout options) {
+    if (options.getResources().getConfiguration().screenWidthDp < 900) {
+      return;
+    }
+    options.setOrientation(LinearLayout.HORIZONTAL);
+    int gap = (int) (24 * options.getResources().getDisplayMetrics().density);
+    for (int i = 0; i < options.getChildCount(); i++) {
+      LinearLayout.LayoutParams params =
+          new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+      params.setMarginEnd(i == options.getChildCount() - 1 ? 0 : gap);
+      options.getChildAt(i).setLayoutParams(params);
+    }
+  }
+
   private static void _setUpGamesQuality(View view) {
+    _arrangeGamesQuality(view.findViewById(R.id.games_quality));
     MaterialButtonToggleGroup resolution = view.findViewById(R.id.games_resolution);
     MaterialButtonToggleGroup fps = view.findViewById(R.id.games_fps);
     MaterialButtonToggleGroup bitrate = view.findViewById(R.id.games_bitrate);
@@ -154,7 +171,12 @@ public class OverviewFragment extends Fragment {
     } else if (running && SunshineState.virtualDisplay != null) {
       icon = R.drawable.ic_check_circle;
       title = getString(R.string.sunshine_status_casting);
-      detail = getString(R.string.sunshine_status_casting_detail);
+      detail =
+          getString(
+              R.string.sunshine_status_casting_detail,
+              SunshineState.streamWidth,
+              SunshineState.streamHeight,
+              SunshineState.streamFps);
     } else if (running) {
       icon = R.drawable.ic_sync;
       title = getString(R.string.sunshine_status_waiting);
@@ -178,6 +200,7 @@ public class OverviewFragment extends Fragment {
     view.findViewById(R.id.start_btn).setVisibility(canStop ? View.GONE : View.VISIBLE);
     view.findViewById(R.id.watch_btn).setVisibility(canStop ? View.GONE : View.VISIBLE);
     view.findViewById(R.id.stop_btn).setVisibility(canStop ? View.VISIBLE : View.GONE);
+    _updateProfileText(view, Pref.getProfile());
 
     boolean hasMicrophone =
         requireContext().checkSelfPermission(Manifest.permission.RECORD_AUDIO)
@@ -210,7 +233,9 @@ public class OverviewFragment extends Fragment {
       tablet = R.string.profile_saver_tablet;
     }
     ((TextView) view.findViewById(R.id.profile_desc)).setText(host);
-    view.findViewById(R.id.tablet_card).setVisibility(tablet == 0 ? View.GONE : View.VISIBLE);
+    // the device that watches decides the quality, so it's not offered while sharing
+    view.findViewById(R.id.tablet_card)
+        .setVisibility(tablet == 0 || SunshineHost.isRunning() ? View.GONE : View.VISIBLE);
     view.findViewById(R.id.games_quality)
         .setVisibility(profile == Profile.GAMES ? View.VISIBLE : View.GONE);
     if (tablet != 0) {

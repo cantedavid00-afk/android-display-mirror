@@ -18,6 +18,10 @@ public class SunshineState {
   public static VirtualDisplay virtualDisplay;
   public static StreamRenderer pipeline;
   public static String serverUuid;
+  // what the last client asked for
+  public static int streamWidth;
+  public static int streamHeight;
+  public static int streamFps;
   public static Set<String> discoveredClients = new HashSet<>();
 
   // main-thread confined

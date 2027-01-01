@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
+import com.limelight.R;
 
 /** Quality that the client asks the host for. */
 public final class StreamPreset {
@@ -46,6 +47,22 @@ public final class StreamPreset {
         bundle.getInt("fps"),
         bundle.getInt("bitrate"),
         bundle.getString("pacing"));
+  }
+
+  /** what the client will ask for, including changes made by hand */
+  public static String describeCurrent(Context context) {
+    SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+    return context.getString(
+        R.string.requested_quality,
+        prefs.getString(
+            PreferenceConfiguration.RESOLUTION_PREF_STRING,
+            PreferenceConfiguration.DEFAULT_RESOLUTION),
+        prefs.getString(
+            PreferenceConfiguration.FPS_PREF_STRING, PreferenceConfiguration.DEFAULT_FPS),
+        prefs.getInt(
+                PreferenceConfiguration.BITRATE_PREF_STRING,
+                PreferenceConfiguration.getDefaultBitrate(context))
+            / 1000);
   }
 
   /** only when another preset was chosen, so changes made by hand in Moonlight are kept */

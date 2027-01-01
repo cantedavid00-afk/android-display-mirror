@@ -44,6 +44,9 @@ public class ProjectViaSunshine implements Job {
     if (context == null) {
       return;
     }
+    SunshineState.streamWidth = width;
+    SunshineState.streamHeight = height;
+    SunshineState.streamFps = frameRate;
     boolean mirrors = CreateVirtualDisplay.streamMirrors();
     if (mirrors && SunshineState.pipeline != null) {
       // later sessions join shared capture, no projection needed

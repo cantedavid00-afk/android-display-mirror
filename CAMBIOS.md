@@ -20,6 +20,8 @@ Espejo es una versión modificada de [Mirror](https://github.com/jqssun/android-
 - Si Android corta la captura antes de que alguien se conecte, la app avisa en lugar de cerrarse.
 - Al conectarse la tablet, Espejo ya no se abre encima del juego o la película del celular.
 - En horizontal, la barra de navegación ya no tapa la pantalla principal.
+- Las últimas opciones de Inicio y Avanzado ya no quedan tapadas por la barra de abajo.
+- Al transmitir, el celular muestra la calidad real (por ejemplo, 1920x1080 a 60 FPS) y recuerda que se elige en el equipo donde ves. La tablet la muestra al tocar "Ver otro celular".
 
 **Dependencias**
 - JmDNS pasa de 3.6.3 a 3.6.5, la que usa Moonlight.

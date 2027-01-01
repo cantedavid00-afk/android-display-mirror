@@ -33,7 +33,7 @@
     <string name="sunshine_status_idle_detail">Transmite la pantalla de este celular o mira la de otro</string>
     <string name="sunshine_status_waiting">Esperando conexión</string>
     <string name="sunshine_status_casting">Transmitiendo</string>
-    <string name="sunshine_status_casting_detail">El otro equipo ya ve la pantalla de este celular</string>
+    <string name="sunshine_status_casting_detail">Calidad: %1$dx%2$d a %3$d FPS. Para cambiarla, elige el perfil en el equipo donde ves, no en este.</string>
 
     <!-- Uso de la pantalla -->
     <string name="touchscreen_control">Pantalla táctil</string>
@@ -206,7 +206,7 @@
     <string name="games_20">20 Mbps</string>
     <string name="games_quality_desc">Siempre usa la menor latencia. 60 FPS responde más rápido que 30. 1080p con 20 Mbps necesita Wi-Fi de 5 GHz.</string>
     <string name="profile_saver_tablet">Resolución: 720p\nTasa de cuadros: 60 FPS\nBitrate: 5 Mbps\nRitmo de cuadros: Equilibrado</string>
-    <string name="status_waiting_detail">En la tablet, abre Espejo, toca «Ver otro celular» y elige «%s». Si no aparece, agrega la dirección IP.</string>
+    <string name="status_waiting_detail">En la tablet, abre Espejo, elige ahí el perfil para definir la calidad, toca «Ver otro celular» y elige «%s». Si no aparece, agrega la dirección IP.</string>
     <string name="status_ip">Dirección IP: %s</string>
     <string name="status_no_network">Sin red: activa el hotspot o conéctate a una red Wi-Fi</string>
     <string name="status_ports_busy">No se pudo iniciar</string>

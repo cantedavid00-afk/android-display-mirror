@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Toast;
 import com.limelight.preferences.StreamPreset;
 
 /**
@@ -29,6 +30,9 @@ public class ClientLauncherActivity extends Activity {
     if (preset != null) {
       StreamPreset.fromBundle(preset).applyIfChanged(this);
     }
+    Toast.makeText(
+            getApplicationContext(), StreamPreset.describeCurrent(this), Toast.LENGTH_LONG)
+        .show();
     startActivity(new Intent(this, PcView.class));
     finish();
   }

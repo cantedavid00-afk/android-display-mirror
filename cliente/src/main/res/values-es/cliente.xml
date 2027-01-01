@@ -4,4 +4,5 @@
     <string name="title_show_guide_button">Mostrar el botón Guía</string>
     <string name="summary_show_guide_button">Muestra el botón Guía en la pantalla</string>
     <string name="local_network_rationale">Se necesita el permiso de red local para comunicarse con los equipos cercanos</string>
+    <string name="requested_quality">Calidad: %1$s, %2$s FPS, %3$d Mbps</string>
 </resources>

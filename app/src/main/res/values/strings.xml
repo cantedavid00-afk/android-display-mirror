@@ -32,7 +32,7 @@
     <string name="sunshine_status_idle_detail">Share the screen of this phone or watch another one</string>
     <string name="sunshine_status_waiting">Waiting for connection</string>
     <string name="sunshine_status_casting">Sharing</string>
-    <string name="sunshine_status_casting_detail">The other device can see the screen of this phone</string>
+    <string name="sunshine_status_casting_detail">Quality: %1$dx%2$d at %3$d FPS. To change it, choose the profile on the device you watch from.</string>
 
     <!-- Display interaction -->
     <string name="touchscreen_control">Touchscreen</string>
@@ -219,7 +219,7 @@
     <string name="games_20">20 Mbps</string>
     <string name="games_quality_desc">Always uses the lowest latency. 60 FPS responds faster than 30. 1080p at 20 Mbps needs 5 GHz Wi-Fi.</string>
     <string name="profile_saver_tablet">Resolution: 720p\nFrame rate: 60 FPS\nBitrate: 5 Mbps\nFrame pacing: Balanced</string>
-    <string name="status_waiting_detail">On the tablet, open Espejo, tap Watch another phone and choose “%s”. If it is not listed, add the IP address.</string>
+    <string name="status_waiting_detail">On the tablet, open Espejo, choose the profile to set the quality, tap Watch another phone and choose “%s”. If it is not listed, add the IP address.</string>
     <string name="status_ip">IP address: %s</string>
     <string name="status_no_network">No network: turn on the hotspot or connect to Wi-Fi</string>
     <string name="status_ports_busy">Could not start</string>
