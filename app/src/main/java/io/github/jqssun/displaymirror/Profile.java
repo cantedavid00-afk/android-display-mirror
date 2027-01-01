@@ -10,29 +10,29 @@ import java.util.function.Predicate;
  * rate and bitrate are requested by the device that watches, with streamPreset().
  */
 public enum Profile {
-  MOVIES(true, "1920x1080", 20000, "balanced"),
-  GAMES(false, "1280x720", 10000, "latency"),
-  SAVER(false, "1280x720", 5000, "balanced");
+  MOVIES(true),
+  GAMES(false),
+  SAVER(false);
 
   // same video path as upstream without Shizuku
   public static final Profile DEFAULT = GAMES;
 
-  private static final int FPS = 60;
-
   private final boolean cropBlackBorders;
-  private final String resolution;
-  private final int bitrateKbps;
-  private final String framePacing;
 
-  Profile(boolean cropBlackBorders, String resolution, int bitrateKbps, String framePacing) {
+  Profile(boolean cropBlackBorders) {
     this.cropBlackBorders = cropBlackBorders;
-    this.resolution = resolution;
-    this.bitrateKbps = bitrateKbps;
-    this.framePacing = framePacing;
   }
 
-  public StreamPreset streamPreset() {
-    return new StreamPreset(name(), resolution, FPS, bitrateKbps, framePacing);
+  /** @param gamesQuality used only by GAMES */
+  public StreamPreset streamPreset(GamesQuality gamesQuality) {
+    switch (this) {
+      case MOVIES:
+        return new StreamPreset(name(), "1920x1080", 60, 20000, "balanced");
+      case SAVER:
+        return new StreamPreset(name(), "1280x720", 60, 5000, "balanced");
+      default:
+        return gamesQuality.streamPreset();
+    }
   }
 
   public Map<String, Boolean> hostSettings() {

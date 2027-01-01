@@ -86,6 +86,34 @@ public class OverviewFragment extends Fragment {
             _updateProfileText(view, profile);
           }
         });
+    _setUpGamesQuality(view);
+  }
+
+  private static void _setUpGamesQuality(View view) {
+    MaterialButtonToggleGroup resolution = view.findViewById(R.id.games_resolution);
+    MaterialButtonToggleGroup fps = view.findViewById(R.id.games_fps);
+    MaterialButtonToggleGroup bitrate = view.findViewById(R.id.games_bitrate);
+    GamesQuality saved = Pref.getGamesQuality();
+    for (MaterialButtonToggleGroup group :
+        new MaterialButtonToggleGroup[] {resolution, fps, bitrate}) {
+      group.clearOnButtonCheckedListeners();
+    }
+    resolution.check(saved.fullHd ? R.id.games_1080_btn : R.id.games_720_btn);
+    fps.check(saved.highFps ? R.id.games_60_btn : R.id.games_30_btn);
+    bitrate.check(saved.highBitrate ? R.id.games_20_btn : R.id.games_10_btn);
+    MaterialButtonToggleGroup.OnButtonCheckedListener listener =
+        (group, checkedId, isChecked) -> {
+          if (isChecked) {
+            Pref.setGamesQuality(
+                new GamesQuality(
+                    resolution.getCheckedButtonId() == R.id.games_1080_btn,
+                    fps.getCheckedButtonId() == R.id.games_60_btn,
+                    bitrate.getCheckedButtonId() == R.id.games_20_btn));
+          }
+        };
+    resolution.addOnButtonCheckedListener(listener);
+    fps.addOnButtonCheckedListener(listener);
+    bitrate.addOnButtonCheckedListener(listener);
   }
 
   @Override
@@ -175,13 +203,15 @@ public class OverviewFragment extends Fragment {
       tablet = R.string.profile_movies_tablet;
     } else if (profile == Profile.GAMES) {
       host = R.string.profile_games_desc;
-      tablet = R.string.profile_games_tablet;
+      tablet = R.string.games_quality_desc;
     } else if (profile == Profile.SAVER) {
       host = R.string.profile_saver_desc;
       tablet = R.string.profile_saver_tablet;
     }
     ((TextView) view.findViewById(R.id.profile_desc)).setText(host);
     view.findViewById(R.id.tablet_card).setVisibility(tablet == 0 ? View.GONE : View.VISIBLE);
+    view.findViewById(R.id.games_quality)
+        .setVisibility(profile == Profile.GAMES ? View.VISIBLE : View.GONE);
     if (tablet != 0) {
       ((TextView) view.findViewById(R.id.tablet_settings)).setText(tablet);
     }

@@ -9,8 +9,12 @@ import com.limelight.preferences.StreamPreset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.junit.Test;
 
 public class ProfileTest {
@@ -66,12 +70,50 @@ public class ProfileTest {
             Files.readAllBytes(
                 Paths.get("../cliente/moonlight/app/src/main/res/values/arrays.xml")),
             StandardCharsets.UTF_8);
-    for (Profile profile : Profile.values()) {
-      StreamPreset preset = profile.streamPreset();
+    for (StreamPreset preset : _allPresets()) {
       assertTrue(preset.name, _hasItem(arrays, "resolution_values", preset.resolution));
       assertTrue(preset.name, _hasItem(arrays, "fps_values", String.valueOf(preset.fps)));
       assertTrue(preset.name, _hasItem(arrays, "video_frame_pacing_values", preset.framePacing));
     }
+  }
+
+  // a repeated name would leave the previous quality in place
+  @Test
+  public void everyQualityHasItsOwnName() {
+    Set<String> names = new HashSet<>();
+    for (StreamPreset preset : _allPresets()) {
+      assertTrue(preset.name, names.add(preset.name));
+    }
+    assertEquals(10, names.size());
+  }
+
+  @Test
+  public void gamesAlwaysPrefersTheLowestLatency() {
+    for (GamesQuality quality : _allGamesQualities()) {
+      StreamPreset preset = Profile.GAMES.streamPreset(quality);
+      assertEquals("latency", preset.framePacing);
+      assertEquals(quality.fullHd ? "1920x1080" : "1280x720", preset.resolution);
+      assertEquals(quality.highFps ? 60 : 30, preset.fps);
+      assertEquals(quality.highBitrate ? 20000 : 10000, preset.bitrateKbps);
+    }
+  }
+
+  private static List<GamesQuality> _allGamesQualities() {
+    List<GamesQuality> qualities = new ArrayList<>();
+    for (int i = 0; i < 8; i++) {
+      qualities.add(new GamesQuality((i & 1) != 0, (i & 2) != 0, (i & 4) != 0));
+    }
+    return qualities;
+  }
+
+  private static List<StreamPreset> _allPresets() {
+    List<StreamPreset> presets = new ArrayList<>();
+    presets.add(Profile.MOVIES.streamPreset(GamesQuality.DEFAULT));
+    presets.add(Profile.SAVER.streamPreset(GamesQuality.DEFAULT));
+    for (GamesQuality quality : _allGamesQualities()) {
+      presets.add(Profile.GAMES.streamPreset(quality));
+    }
+    return presets;
   }
 
   private static boolean _hasItem(String xml, String array, String value) {

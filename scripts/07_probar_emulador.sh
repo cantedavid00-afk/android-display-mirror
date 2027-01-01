@@ -69,7 +69,7 @@ adb logcat -c
 adb shell am start -W -n "$ACT" >/dev/null
 
 revisa "pantalla principal en español" "¿Qué quieres hacer?"
-revisa "perfil Juegos al abrir por primera vez" "Preferir la menor latencia posible"
+revisa "perfil Juegos al abrir por primera vez" "games_720_btn"
 foto 1_inicio
 tocar "Películas" && revisa "perfil Películas" "acerca la imagen para quitar los bordes negros"
 tocar "Ahorro" && revisa "perfil Ahorro" "Bitrate: 5 Mbps"
@@ -77,7 +77,7 @@ tocar "Avanzado" && revisa "pantalla Avanzado" "Solo duplicar"
 foto 2_avanzado
 tocar "mirror_only_checkbox" && sleep 1
 tocar "Inicio" && revisa "cambio a mano deja el perfil personalizado" "Personalizado"
-tocar "Juegos" && revisa "volver a un perfil" "Preferir la menor latencia posible"
+tocar "Juegos" && revisa "volver a un perfil" "games_720_btn"
 tocar "Avanzado" && sleep 2
 if arbol | grep -oE '<node[^>]*mirror_only_checkbox[^>]*' | grep -q 'checked="true"'; then
   bien "el perfil actualiza el interruptor de Avanzado"
@@ -169,6 +169,28 @@ fi
 adb shell input keyevent KEYCODE_BACK && sleep 2
 revisa "volver del cliente a Inicio" "¿Qué quieres hacer?"
 tocar "Juegos" || true
+
+# opciones del perfil Juegos
+subir() { adb shell input swipe 300 1200 300 400 300 && sleep 1; }
+bajar() { adb shell input swipe 300 500 300 1300 300 && sleep 1; }
+subir
+foto 11_opciones_juegos
+if tocar "1080p" && tocar "30 FPS" && tocar "20 Mbps" && sleep 1; then
+  foto 12_juegos_1080p
+  bajar
+  tocar "Ver otro celular" && sleep 4
+  tocar "settingsButton" && sleep 2
+  tocar "Tasa de cuadros" && sleep 2
+  if arbol | grep -oE '<node[^>]*text="30 FPS"[^>]*' | grep -q 'checked="true"'; then bien "Juegos pide los FPS elegidos"; else mal "Juegos no pidió los FPS elegidos"; foto "falla_$fallas"; fi
+  adb shell input keyevent KEYCODE_BACK && sleep 1
+  tocar "Resolución" && sleep 2
+  if arbol | grep -oE '<node[^>]*text="1080p"[^>]*' | grep -q 'checked="true"'; then bien "Juegos pide la resolución elegida"; else mal "Juegos no pidió la resolución elegida"; foto "falla_$fallas"; fi
+  for _ in 1 2 3; do adb shell input keyevent KEYCODE_BACK && sleep 1; done
+  revisa "volver a Inicio desde Juegos" "¿Qué quieres hacer?"
+else
+  mal "no aparecieron las opciones de Juegos"
+  bajar
+fi
 
 # otra app ocupa el puerto 47989 (BB75 en hexadecimal)
 adb shell "nc -l -p 47989" < /dev/null > /dev/null 2>&1 &

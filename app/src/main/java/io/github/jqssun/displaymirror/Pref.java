@@ -44,10 +44,16 @@ public class Pref {
 
   // last profile chosen on the main screen
   public static final String KEY_PROFILE = "profile";
+  public static final String KEY_GAMES_FULL_HD = "games_full_hd";
+  public static final String KEY_GAMES_HIGH_FPS = "games_high_fps";
+  public static final String KEY_GAMES_HIGH_BITRATE = "games_high_bitrate";
 
   // what the user can change; paired devices, known clients and runtime markers are kept
   private static final String[] USER_SETTINGS = {
     KEY_PROFILE,
+    KEY_GAMES_FULL_HD,
+    KEY_GAMES_HIGH_FPS,
+    KEY_GAMES_HIGH_BITRATE,
     KEY_TRUSTED_DISPLAY,
     KEY_MIRROR_ONLY,
     KEY_ROTATE_WITH_CONTENT,
@@ -88,6 +94,25 @@ public class Pref {
   public static void applyDefaultProfileOnce() {
     if (getString(KEY_PROFILE, "").isEmpty()) {
       applyProfile(Profile.DEFAULT);
+    }
+  }
+
+  public static GamesQuality getGamesQuality() {
+    return new GamesQuality(
+        getBoolean(KEY_GAMES_FULL_HD, GamesQuality.DEFAULT.fullHd),
+        getBoolean(KEY_GAMES_HIGH_FPS, GamesQuality.DEFAULT.highFps),
+        getBoolean(KEY_GAMES_HIGH_BITRATE, GamesQuality.DEFAULT.highBitrate));
+  }
+
+  public static void setGamesQuality(GamesQuality quality) {
+    SharedPreferences preferences = getPreferences();
+    if (preferences != null) {
+      preferences
+          .edit()
+          .putBoolean(KEY_GAMES_FULL_HD, quality.fullHd)
+          .putBoolean(KEY_GAMES_HIGH_FPS, quality.highFps)
+          .putBoolean(KEY_GAMES_HIGH_BITRATE, quality.highBitrate)
+          .apply();
     }
   }
 

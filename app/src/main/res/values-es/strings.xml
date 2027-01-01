@@ -195,7 +195,16 @@
     <string name="profile_custom_desc">Personalizado: cambiaste ajustes en Avanzado. Toca un perfil para usar sus valores.</string>
     <string name="tablet_settings_title">Calidad al ver otro celular</string>
     <string name="profile_movies_tablet">Resolución: 1080p\nTasa de cuadros: 60 FPS\nBitrate: 20 Mbps\nRitmo de cuadros: Equilibrado</string>
-    <string name="profile_games_tablet">Resolución: 720p\nTasa de cuadros: 60 FPS\nBitrate: 10 Mbps\nRitmo de cuadros: Preferir la menor latencia posible</string>
+    <string name="games_resolution">Resolución</string>
+    <string name="games_720">720p</string>
+    <string name="games_1080">1080p</string>
+    <string name="games_fps">Tasa de cuadros</string>
+    <string name="games_60">60 FPS</string>
+    <string name="games_30">30 FPS</string>
+    <string name="games_bitrate">Bitrate</string>
+    <string name="games_10">10 Mbps</string>
+    <string name="games_20">20 Mbps</string>
+    <string name="games_quality_desc">Siempre usa la menor latencia. 60 FPS responde más rápido que 30. 1080p con 20 Mbps necesita Wi-Fi de 5 GHz.</string>
     <string name="profile_saver_tablet">Resolución: 720p\nTasa de cuadros: 60 FPS\nBitrate: 5 Mbps\nRitmo de cuadros: Equilibrado</string>
     <string name="status_waiting_detail">En la tablet, abre Espejo, toca «Ver otro celular» y elige «%s». Si no aparece, agrega la dirección IP.</string>
     <string name="status_ip">Dirección IP: %s</string>

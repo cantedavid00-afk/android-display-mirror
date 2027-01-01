@@ -314,7 +314,7 @@ public class MainActivity extends AppCompatActivity {
         () ->
             startActivity(
                 ClientLauncherActivity.createIntent(
-                    this, profile == null ? null : profile.streamPreset())));
+                    this, profile == null ? null : profile.streamPreset(Pref.getGamesQuality()))));
   }
 
   private void _startSunshine() {
