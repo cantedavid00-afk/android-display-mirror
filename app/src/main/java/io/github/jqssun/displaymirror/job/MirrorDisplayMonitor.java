@@ -11,6 +11,7 @@ import io.github.jqssun.displaymirror.ProjectionService;
 import io.github.jqssun.displaymirror.State;
 import io.github.jqssun.displaymirror.airplay.AirPlayState;
 import io.github.jqssun.displaymirror.displaylink.DisplaylinkState;
+import io.github.jqssun.displaymirror.sunshine.SunshineHost;
 
 public class MirrorDisplayMonitor {
   private static boolean registered = false;
@@ -25,6 +26,10 @@ public class MirrorDisplayMonitor {
           @Override
           public void onDisplayAdded(int displayId) {
             State.log("display added, displayId: " + displayId);
+            if (SunshineHost.isRunning() && CreateVirtualDisplay.streamMirrors()) {
+              // the phone keeps showing the movie or the game that is being shared
+              return;
+            }
             new Handler(Looper.getMainLooper())
                 .postDelayed(
                     () -> {

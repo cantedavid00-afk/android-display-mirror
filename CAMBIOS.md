@@ -8,12 +8,18 @@ Espejo es una versión modificada de [Mirror](https://github.com/jqssun/android-
 - Botón "Ver otro celular": Moonlight 12.2 (commit `ac38957`) incluido como submódulo, sin cambios en su código.
 - Funciona en su propio proceso, separado del servidor. Las dos bibliotecas nativas comparten nombres internos y no deben cargarse juntas.
 - El perfil elegido en la tablet ajusta resolución, FPS, bitrate y ritmo de cuadros.
+- El perfil Juegos permite elegir 720p o 1080p, 60 o 30 FPS y 10 o 20 Mbps, siempre con la menor latencia.
+- Al transmitir con el perfil Juegos, el celular mantiene despierto el Wi-Fi. Gasta más batería. Desde Android 14 solo funciona con Espejo en pantalla.
 - Textos de Moonlight adaptados al español de México y a usar un celular como origen.
 - No tiene ícono aparte ni se declara como juego ante Android, para no cambiar cómo trata el celular a la transmisión.
 
 **Correcciones**
 - Si otra app ocupa los puertos del servidor, Espejo espera 5 segundos y avisa. La original se queda en "esperando" sin que nadie pueda conectarse (visto en un S10e).
 - Si el celular cambia de red o de banda, o enciende el hotspot mientras transmite, vuelve a anunciar su dirección. La original sigue anunciando la anterior y la tablet no lo encuentra (visto en un S22+).
+- Desde Android 14, la captura ya no caduca si la tablet tarda más de 5 minutos en conectarse. La original se cierra en ese caso (visto en un S22+).
+- Si Android corta la captura antes de que alguien se conecte, la app avisa en lugar de cerrarse.
+- Al conectarse la tablet, Espejo ya no se abre encima del juego o la película del celular.
+- En horizontal, la barra de navegación ya no tapa la pantalla principal.
 
 **Dependencias**
 - JmDNS pasa de 3.6.3 a 3.6.5, la que usa Moonlight.

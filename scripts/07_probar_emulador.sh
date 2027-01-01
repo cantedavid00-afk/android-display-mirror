@@ -117,6 +117,11 @@ revisa "servidor iniciado" "Esperando conexión"
 foto 6_esperando
 if responde; then bien "Sunshine responde en el puerto 47989"; else mal "Sunshine no respondió"; fi
 
+# Android 14 o más nuevo: sin esto, la captura caduca si nadie se conecta en 5 minutos
+if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 34 ]; then
+  if adb shell dumpsys display > "$DIR/display.txt" && grep -q "$APP.*,Sunshine," "$DIR/display.txt"; then bien "reserva la captura al iniciar"; else mal "no reservó la captura al iniciar"; fi
+fi
+
 # al volver el Wi-Fi, la app debe anunciar otra vez su dirección para que la tablet la encuentre
 anuncios() { adb logcat -d -s SunshineHost | grep -c 'JmDNS service registered' || true; }
 antes="$(anuncios)"

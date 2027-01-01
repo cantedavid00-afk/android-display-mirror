@@ -30,6 +30,61 @@ import io.github.jqssun.displaymirror.shizuku.SurfaceControl;
 import java.lang.reflect.Constructor;
 
 public class CreateVirtualDisplay {
+  // created as soon as the capture is granted, gets its size and surface when a client connects
+  private static VirtualDisplay reservedDisplay;
+
+  /**
+   * Android 14 rejects a projection that created no display within 5 minutes, so waiting longer for
+   * a client would lose the capture.
+   */
+  public static synchronized void reserveForStream() {
+    boolean shizukuCreatesIt = ShizukuUtils.hasPermission() && Pref.getTrustedDisplay();
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+        || shizukuCreatesIt
+        || reservedDisplay != null
+        || State.getMediaProjection() == null) {
+      return;
+    }
+    reservedDisplay =
+        _createFromProjection(new VirtualDisplayArgs("Sunshine", 1280, 720, 60, 160, false), null);
+  }
+
+  public static synchronized void releaseReserved() {
+    if (reservedDisplay != null) {
+      reservedDisplay.release();
+      reservedDisplay = null;
+    }
+  }
+
+  private static synchronized VirtualDisplay _takeReserved(VirtualDisplayArgs args, Surface surface) {
+    VirtualDisplay display = reservedDisplay;
+    reservedDisplay = null;
+    if (display != null) {
+      display.resize(args.width, args.height, args.dpi);
+      display.setSurface(surface);
+    }
+    return display;
+  }
+
+  /** null when Android no longer accepts the projection */
+  private static VirtualDisplay _createFromProjection(VirtualDisplayArgs args, Surface surface) {
+    try {
+      return State.getMediaProjection()
+          .createVirtualDisplay(
+              args.virtualDisplayName,
+              args.width,
+              args.height,
+              args.dpi,
+              DisplayFlags.PUBLIC,
+              surface,
+              null,
+              null);
+    } catch (SecurityException | IllegalStateException e) {
+      State.log("capture rejected by Android: " + e.getMessage());
+      State.onCaptureStopped(State.getMediaProjection());
+      return null;
+    }
+  }
 
   public static VirtualDisplay createVirtualDisplay(
       VirtualDisplayArgs virtualDisplayArgs, Surface surface) {
@@ -71,21 +126,17 @@ public class CreateVirtualDisplay {
         State.log("trusted display creation failed, falling back to untrusted: " + e.getMessage());
       }
     }
-    MediaProjection projection = State.getMediaProjection();
-    if (projection == null) {
+    if (State.getMediaProjection() == null) {
       return null;
     }
-    VirtualDisplay display =
-        projection.createVirtualDisplay(
-            args.virtualDisplayName,
-            args.width,
-            args.height,
-            args.dpi,
-            DisplayFlags.PUBLIC,
-            surface,
-            null,
-            null);
+    VirtualDisplay display = _takeReserved(args, surface);
+    if (display == null) {
+      display = _createFromProjection(args, surface);
+    }
     State.setMediaProjection(null);
+    if (display == null) {
+      return null;
+    }
     changeAspectRatio(args.width, args.height);
     return display;
   }

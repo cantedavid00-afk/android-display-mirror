@@ -110,6 +110,9 @@ public class MainActivity extends AppCompatActivity {
                       }
                     },
                     null);
+                if (SunshineHost.isRunning()) {
+                  CreateVirtualDisplay.reserveForStream();
+                }
                 State.resumeJob();
                 State.fireProjectionReady();
               }

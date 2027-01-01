@@ -16,10 +16,12 @@ import android.os.IBinder;
 import android.provider.Settings;
 import android.util.Log;
 import androidx.core.app.NotificationCompat;
+import io.github.jqssun.displaymirror.job.CreateVirtualDisplay;
 import io.github.jqssun.displaymirror.job.MirrorDisplayMonitor;
 import io.github.jqssun.displaymirror.shizuku.PermissionManager;
 import io.github.jqssun.displaymirror.shizuku.ServiceUtils;
 import io.github.jqssun.displaymirror.shizuku.ShizukuUtils;
+import io.github.jqssun.displaymirror.sunshine.SunshineHost;
 
 public class ProjectionService extends Service {
   public static ProjectionService instance;
@@ -81,6 +83,9 @@ public class ProjectionService extends Service {
             }
           },
           null);
+      if (SunshineHost.isRunning()) {
+        CreateVirtualDisplay.reserveForStream();
+      }
       State.resumeJob();
       State.fireProjectionReady();
     } else {

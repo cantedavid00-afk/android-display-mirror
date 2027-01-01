@@ -9,6 +9,7 @@ import android.os.IBinder;
 import android.os.SystemClock;
 import android.util.Log;
 import androidx.lifecycle.MutableLiveData;
+import io.github.jqssun.displaymirror.job.CreateVirtualDisplay;
 import io.github.jqssun.displaymirror.job.Job;
 import io.github.jqssun.displaymirror.job.YieldException;
 import io.github.jqssun.displaymirror.shizuku.IUserService;
@@ -226,6 +227,11 @@ public class State {
   // a replaced projection also reports onStop, only the one in use matters
   public static void onCaptureStopped(MediaProjection stopped) {
     State.log("MediaProjection onStop callback");
+    if (stopped == mediaProjection) {
+      // creating a display with it would crash
+      mediaProjection = null;
+      CreateVirtualDisplay.releaseReserved();
+    }
     if (stopped == mediaProjectionInUse) {
       captureStopped = true;
       refreshMainActivity();
